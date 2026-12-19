@@ -1,0 +1,28 @@
+{
+ "boutique": {
+  "nom": "Bric à Broc",
+  "accroche": "Objets anciens & faïences",
+  "ville": "Onnaing (59264)",
+  "facebook": "https://www.facebook.com/profile.php?id=61597822225666",
+  "email": "",
+  "titre": "Des objets qui ont *une histoire* à raconter.",
+  "texte": "Faïences, porcelaines et objets anciens, dénichés et choisis un à un. Ici, rien ne s’achète en un clic : on regarde, et si une pièce vous parle, on en discute."
+ },
+ "pieces": [
+  {
+   "id": "001",
+   "titre": "Service Boch Frères La Louvière, modèle Dragon",
+   "categorie": "Art de la table",
+   "epoque": "Vers 1920-1950",
+   "dimensions": "Assiettes plates : Ø 23 cm",
+   "etat": "Traces d'usage. Ébréchés : 5 assiettes creuses, 1 assiette plate, 1 soucoupe (petit éclat).",
+   "description": "Service de 29 pièces, décor bleu sur fond blanc : 15 assiettes creuses, 8 assiettes plates, 1 grande verseuse avec couvercle, 1 pot à lait, 1 bol, 3 soucoupes.",
+   "prix": 400,
+   "statut": "disponible",
+   "coeur": true,
+   "photos": [
+    "photos/001-dragon.jpg"
+   ]
+  }
+ ]
+}
