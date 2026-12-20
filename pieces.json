@@ -10,6 +10,23 @@
  },
  "pieces": [
   {
+   "id": "003",
+   "titre": "Lampe de table vintage en albâtre, forme urne",
+   "categorie": "Luminaires",
+   "epoque": "Années 1970",
+   "dimensions": "H 26 cm × Ø 12 cm",
+   "etat": "Très bon état, légères traces d'usage dues à l'âge de la pierre. Fonctionne. Installation électrique ancienne : à faire vérifier avant usage.",
+   "description": "Lampe de table en albâtre, à la forme d'une urne sur pied (calice), dans une pierre claire à l'aspect translucide une fois allumée. Câble blanc avec interrupteur intégré. Une lumière douce pour un chevet, un buffet ou une console.",
+   "prix": 70,
+   "statut": "disponible",
+   "coeur": false,
+   "photos": [
+    "photos/003-ensemble.jpg",
+    "photos/003-dessus.jpg",
+    "photos/003-allumee.jpg"
+   ]
+  },
+  {
    "id": "002",
    "titre": "Fontaine murale en faïence polychrome, décor floral et mascaron",
    "categorie": "Décoration murale",
