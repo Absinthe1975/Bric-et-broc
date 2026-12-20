@@ -162,8 +162,8 @@ footer .r{text-align:right}
 <footer><div class="wrap">
  <div><b class="n" id="fnom"></b><p id="fdesc"></p></div>
  <div><span class="eyebrow" style="margin:0">Explorer</span>
-  <ul><li><a href="#collection">Toute la collection</a></li><li><a href="#collection" id="fdispo">Objets disponibles</a></li><li><a href="#contact">Écrire un message</a></li></ul></div>
- <div class="r"><p style="margin-top:0">Aucune vente en ligne.<br>Un objet vous plaît ? Parlons-en.</p><p class="small" id="copy"></p></div>
+  <ul><li><a href="#collection">Toute la collection</a></li><li><a href="#contact">Écrire un message</a></li></ul></div>
+ <div class="r"><p style="margin-top:0">Une question sur un objet ?<br>Écrivez-nous.</p><p class="small" id="copy"></p></div>
 </div></footer>
 <script>
 (function(){
@@ -173,7 +173,6 @@ const ap=(p,...k)=>{k.forEach(x=>x&&p.appendChild(x));return p};
 const lnk=(href,c,x)=>{const e=h('a',c,x);e.href=href;return e};
 const $=i=>document.getElementById(i);
 const euro=p=>(p===''||p==null||isNaN(p))?'Prix sur demande':Number(p).toLocaleString('fr-FR')+' €';
-const LAB={disponible:'Disponible','réservé':'Réservé',vendu:'Parti'};
 const https=u=>/^https:\/\//.test(u||'');
 const ICON={
  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -183,14 +182,12 @@ let D={boutique:{},pieces:[]},B={},P=[],SHOWP=true;
 const F={cat:'',av:'',sort:'recent',q:''};
 
 function rich(el,t){String(t).split(/(\*[^*]+\*)/).forEach(s=>{if(/^\*[^*]+\*$/.test(s))el.appendChild(h('em',null,s.slice(1,-1)));else if(s)el.appendChild(document.createTextNode(s))})}
-const dispo=p=>!p.statut||p.statut==='disponible';
-const badge=(p,inl)=>{if(!p.statut)p={statut:'disponible'};const s=h('span','badge '+(p.statut==='réservé'?'reserve':p.statut==='vendu'?'vendu':'')+(inl?' inl':''),LAB[p.statut]||p.statut);return s};
 
 function card(p){
  const a=lnk('#objet-'+p.id,'card'+(p.statut==='vendu'?' gone':''));
  const f=h('div','fig');
  if(p.photos&&p.photos.length){const i=h('img');i.src=p.photos[0];i.alt=p.titre;i.loading='lazy';f.appendChild(i)}else f.textContent='Photo à venir';
- f.appendChild(badge(p));ap(a,f);
+ ap(a,f);
  const m=[p.categorie,p.epoque].filter(Boolean).join(' · ');
  if(m)a.appendChild(h('div','cmeta',m));
  ap(a,h('h3',null,p.titre),SHOWP?h('p','price',euro(p.prix)):null);
@@ -213,10 +210,9 @@ function viewHome(){
  const l=h('div');
  l.appendChild(h('p','eyebrow','Vitrine d’objets anciens'));
  const t=h('h1');rich(t,B.titre||'Des objets qui ont *une histoire* à raconter.');l.appendChild(t);
- l.appendChild(h('p','lead',B.texte||'Faïences, porcelaines et objets anciens, dénichés et choisis un à un. Ici, rien ne s’achète en un clic : on regarde, et si une pièce vous parle, on en discute.'));
+ l.appendChild(h('p','lead',B.texte||'Faïences, porcelaines et objets anciens, dénichés et choisis un à un. Ici, on prend le temps de regarder, et si une pièce vous parle, on en discute.'));
  const bt=h('div','btns');ap(bt,(()=>{const a=lnk('#collection','btn pri','Découvrir la collection →');return a})(),lnk('#contact','btn','Me contacter'));l.appendChild(bt);
- const nd=P.filter(dispo).length;
- l.appendChild(h('p','stat',P.length+' objet'+(P.length>1?'s':'')+' en vitrine · '+nd+' disponible'+(nd>1?'s':'')));
+ l.appendChild(h('p','stat',P.length+' objet'+(P.length>1?'s':'')+' en vitrine'));
  w.appendChild(l);
  if(hp){const fg=h('figure','heroimg'),i=h('img');i.src=hp.photos[0];i.alt=hp.titre;fg.appendChild(i);fg.appendChild(h('figcaption',null,'« Chaque pièce est choisie à la main »'));w.appendChild(fg)}
  else w.style.gridTemplateColumns='1fr';
@@ -239,16 +235,16 @@ function viewHome(){
  }
  const sd=h('section','sec'),sdw=h('div','wrap');sd.appendChild(sdw);
  const d=h('div','dark'),dl=h('div');
- ap(dl,h('h2',null,'Une vitrine, pas une caisse.'),h('p',null,'Pas de panier ni de paiement en ligne : chaque objet mérite une vraie conversation.'));
+ ap(dl,h('h2',null,'Une vitrine à parcourir.'),h('p',null,'Chaque objet a son histoire : prenez le temps de la découvrir, et de la discuter.'));
  const st=h('div','steps');
- [['01','Regardez',(SHOWP?'Parcourez la collection, chaque fiche détaille l’objet, son état et son prix.':'Parcourez la collection, chaque fiche détaille l’objet et son état.')],['02','Écrivez','Une question, un coup de cœur ? Envoyez-nous un message depuis la fiche.'],['03','Rencontrons-nous','On convient d’un rendez-vous pour une remise en main propre'+(B.ville?' à '+B.ville:'')+'.']].forEach(x=>{const c=h('div');const b=h('b');ap(b,h('i',null,x[0]),document.createTextNode(x[1]));ap(c,b,h('p',null,x[2]));st.appendChild(c)});
+ [['01','Regardez','Parcourez la collection : chaque fiche détaille l’objet et son état.'],['02','Écrivez','Une question, un coup de cœur ? Envoyez-nous un message depuis la fiche.'],['03','Rencontrons-nous','Les objets se découvrent en vrai, sur rendez-vous'+(B.ville?' à '+B.ville:'')+'.']].forEach(x=>{const c=h('div');const b=h('b');ap(b,h('i',null,x[0]),document.createTextNode(x[1]));ap(c,b,h('p',null,x[2]));st.appendChild(c)});
  ap(d,dl,st);sdw.appendChild(d);root.appendChild(sd);
  return root;
 }
 
 function viewCollection(){
  const root=h('div'),pg=h('div','page'),w=h('div','wrap');pg.appendChild(w);root.appendChild(pg);
- ap(w,h('p','eyebrow','La collection'),h('h1',null,'Tous les objets'),h('p','lead',SHOWP?'Chaque objet est unique. Cliquez sur une pièce pour découvrir ses dimensions, son état et son prix.':'Chaque objet est unique. Cliquez sur une pièce pour découvrir ses dimensions et son état.'));
+ ap(w,h('p','eyebrow','La collection'),h('h1',null,'Tous les objets'),h('p','lead','Chaque objet est unique. Cliquez sur une pièce pour découvrir ses dimensions et son état.'));
  const fl=h('div','filters');w.appendChild(fl);
  const cats=[];P.forEach(p=>{if(p.categorie&&cats.indexOf(p.categorie)<0)cats.push(p.categorie)});
  const grid=h('div','grid'),count=h('p','count'),empty=h('p','muted','Aucun objet ne correspond à votre recherche.');empty.hidden=true;
@@ -262,7 +258,6 @@ function viewCollection(){
  r1.appendChild(chips([['','Tout']].concat(cats.map(c=>[c,c])),'cat'));
  const sw=h('div'),si=h('input','srch');si.type='search';si.placeholder='Rechercher : vase, assiette, 1930…';si.setAttribute('aria-label','Rechercher');si.value=F.q;si.addEventListener('input',()=>{F.q=si.value;refresh()});sw.appendChild(si);r1.appendChild(sw);
  const r2=h('div','frow');
- r2.appendChild(chips([['','Tous'],['disponible','Disponible'],['réservé','Réservé'],['vendu','Parti']],'av','s','Disponibilité :'));
  const so=h('label','muted');so.style.fontSize='.9rem';so.appendChild(document.createTextNode('Trier : '));
  const sel=h('select','sel');[['recent','Du plus récent au plus ancien'],['ancien','Du plus ancien au plus récent']].concat(SHOWP?[['prixa','Prix croissant'],['prixd','Prix décroissant']]:[]).forEach(o=>{const op=h('option',null,o[1]);op.value=o[0];sel.appendChild(op)});sel.value=F.sort;sel.addEventListener('change',()=>{F.sort=sel.value;refresh()});so.appendChild(sel);r2.appendChild(so);
  ap(fl,r1,r2);ap(w,count,grid,empty);
@@ -299,13 +294,13 @@ function viewObjet(p){
  const i=h('div');
  const m=[p.categorie,p.epoque].filter(Boolean).join(' · ');
  if(m)i.appendChild(h('p','eyebrow',m));
- ap(i,h('h1',null,p.titre),badge(p,true),SHOWP?h('p','big',euro(p.prix)):null);
+ ap(i,h('h1',null,p.titre),SHOWP?h('p','big',euro(p.prix)):null);
  const dl=h('dl');
  [['Dimensions',p.dimensions],['État',p.etat],['Référence',p.id]].forEach(r=>{if(r[1]){dl.appendChild(h('dt',null,r[0]));dl.appendChild(h('dd',null,r[1]))}});
  i.appendChild(dl);
  if(p.description)i.appendChild(h('p','desc',p.description));
  const c=h('div','cta');
- ap(c,h('h3',null,'Cet objet vous intéresse ?'),h('p',null,(SHOWP?'':'Le prix se communique sur demande. ')+'Aucun achat en ligne : écrivez-nous, puis on convient d’un rendez-vous'+(B.ville?' à '+B.ville:'')+'.'));
+ ap(c,h('h3',null,'Cet objet vous intéresse ?'),h('p',null,'Une question sur cette pièce ? Écrivez-nous, nous vous répondons dès que possible.'));
  const bt=h('div','btns');
  if(https(B.facebook)){const a=lnk(B.facebook,'btn pri','Écrire sur Facebook');a.target='_blank';a.rel='noopener';bt.appendChild(a)}
  if(/@/.test(B.email||''))bt.appendChild(lnk('mailto:'+B.email+'?subject='+encodeURIComponent('Objet '+p.id+' : '+p.titre),'btn','Écrire par e-mail'));
@@ -318,11 +313,11 @@ function viewObjet(p){
 function viewContact(){
  const root=h('div'),pg=h('div','page'),w=h('div','wrap');pg.appendChild(w);root.appendChild(pg);
  const ct=h('div','contact'),l=h('div');
- ap(l,h('p','eyebrow','Contact'),h('h1',null,'Parlons de vos coups de cœur'),h('p','lead','Ce site est une vitrine : aucun achat ne se fait en ligne. Une question sur un objet, l’envie de le voir de plus près ou une pièce que vous recherchez ? Laissez-nous un message.'));
+ ap(l,h('p','eyebrow','Contact'),h('h1',null,'Parlons de vos coups de cœur'),h('p','lead','Une question sur un objet, l’envie de le voir de plus près ou une pièce que vous recherchez ? Laissez-nous un message.'));
  const ul=h('ul','points');
- [['clock','Réponse rapide','Écrivez-nous sur Facebook'+(/@/.test(B.email||'')?' ou par e-mail':'')+', nous répondons dès que possible.'],['pin','Sur rendez-vous','Les objets se découvrent en vrai, lors d’une visite'+(B.ville?' à '+B.ville:'')+' ou d’une remise en main propre.'],['search','Recherche sur mesure','Décrivez l’objet que vous cherchez, nous gardons l’œil ouvert.']].forEach(x=>{const li=h('li');const ic=h('div');ic.innerHTML=ICON[x[0]];const t=h('div');ap(t,h('b',null,x[1]),h('span',null,x[2]));ap(li,ic,t);ul.appendChild(li)});
+ [['clock','Réponse rapide','Écrivez-nous sur Facebook'+(/@/.test(B.email||'')?' ou par e-mail':'')+', nous répondons dès que possible.'],['pin','Sur rendez-vous','Les objets se découvrent en vrai, lors d’une visite sur rendez-vous'+(B.ville?' à '+B.ville:'')+'.'],['search','Recherche sur mesure','Décrivez l’objet que vous cherchez, nous gardons l’œil ouvert.']].forEach(x=>{const li=h('li');const ic=h('div');ic.innerHTML=ICON[x[0]];const t=h('div');ap(t,h('b',null,x[1]),h('span',null,x[2]));ap(li,ic,t);ul.appendChild(li)});
  l.appendChild(ul);l.appendChild(lnk('#collection','more','← Retourner à la collection'));
- const pn=h('div','panel');ap(pn,h('h2',null,'Écrivez-nous'),h('p',null,'Le plus simple : un message privé. Indiquez la pièce qui vous intéresse et vos disponibilités.'));
+ const pn=h('div','panel');ap(pn,h('h2',null,'Écrivez-nous'),h('p',null,'Le plus simple : un message privé. Indiquez la pièce qui vous intéresse et le moment qui vous arrange.'));
  const bt=h('div','btns');
  if(https(B.facebook)){const a=lnk(B.facebook,'btn pri','Écrire sur Facebook');a.target='_blank';a.rel='noopener';bt.appendChild(a)}
  if(/@/.test(B.email||'')){bt.appendChild(lnk('mailto:'+B.email,'btn',B.email))}
@@ -343,8 +338,7 @@ function route(){
 function start(d){
  D=d;B=d.boutique||{};P=d.pieces||[];SHOWP=B.afficherPrix!==false;
  $('brand').textContent=B.nom||'';$('tag').textContent=B.accroche||'';$('fnom').textContent=B.nom||'';
- $('fdesc').textContent='Des objets chinés un à un, photographiés et décrits. Une vitrine, pas une boutique : chaque pièce se découvre, et se raconte de vive voix.';
- $('fdispo').addEventListener('click',()=>{F.cat='';F.av='disponible'});
+ $('fdesc').textContent='Des objets chinés un à un, photographiés et décrits. Chaque pièce se découvre, et se raconte de vive voix.';
  $('copy').textContent='© '+new Date().getFullYear()+' '+(B.nom||'');
  window.addEventListener('hashchange',route);route();
 }
