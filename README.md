@@ -24,3 +24,7 @@ Chaque pièce unique a son propre dossier `pieces/NNN-titre/`. Le numéro `NNN` 
 Adresse : `/admin/` sur le site. Il se connecte à GitHub avec un jeton personnel limité à ce dépôt, et enregistre chaque modification dans un seul commit. `pieces.json` est regénéré à chaque enregistrement.
 
 Le site n'affiche ni prix ni mention de vente : ces informations ne sont pas stockées dans le dépôt.
+
+## Statistiques (facultatif)
+
+Le site peut mesurer son audience avec [GoatCounter](https://www.goatcounter.com), sans cookie. Pour l'activer, saisir le code GoatCounter dans « Ma boutique » du panneau. Sans code, aucun suivi n'est chargé. Le nombre de visites peut aussi s'afficher en bas du site (case à cocher dans le même écran).

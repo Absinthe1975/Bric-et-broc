@@ -351,11 +351,15 @@ function vShop(app){
  fld('facebook','Lien de la page Facebook',b.facebook,'url')+fld('email','E-mail de contact (facultatif, visible sur le site)',b.email,'email')+
  '<label for="s_titre">Titre de l’accueil</label><input type="text" id="s_titre" value="'+esc(b.titre||'')+'"><p class="hint">Entoure des mots d’étoiles pour les mettre en italique : *une histoire*.</p>'+
  '<label for="s_texte">Texte de l’accueil</label><textarea id="s_texte" style="min-height:100px">'+esc(b.texte||'')+'</textarea>'+
+ '<label for="s_goatcounter">Code GoatCounter <span class="opt">(statistiques, facultatif)</span></label><input type="text" id="s_goatcounter" value="'+esc(b.goatcounter||'')+'" placeholder="bricabroc" pattern="[A-Za-z0-9\\-]*" maxlength="40"><p class="hint">C’est le nom choisi à l’inscription sur goatcounter.com : si ton adresse est <b>bricabroc</b>.goatcounter.com, écris <b>bricabroc</b>. Laisse vide pour couper les statistiques.</p>'+
+ '<label class="check"><input type="checkbox" id="s_compteur" '+(b.compteur===false?'':'checked')+'><span>Afficher le nombre de visites en bas du site<br><span class="hint">Il faut aussi activer « Allow adding visitor counts on your website » dans les réglages de GoatCounter.</span></span></label>'+
  '<div class="foot"><button class="btn pri" type="submit">Enregistrer et publier</button><button class="btn" type="button" data-act="back">Annuler</button></div></form></div>';
  $('#sf').addEventListener('submit',function(e){
   e.preventDefault();
   var nb={};for(var k in b)nb[k]=b[k];
-  ['nom','accroche','ville','facebook','email','titre','texte'].forEach(function(k){nb[k]=$('#s_'+k).value.trim()});
+  ['nom','accroche','ville','facebook','email','titre','texte','goatcounter'].forEach(function(k){nb[k]=$('#s_'+k).value.trim()});
+  if(!/^[A-Za-z0-9-]*$/.test(nb.goatcounter)){toast('Le code GoatCounter ne contient que des lettres, des chiffres et des tirets.',true);return}
+  nb.compteur=$('#s_compteur').checked;
   delete nb.afficherPrix;
   busy('Publication en cours…');
   commit('Modification de la boutique',[{path:'boutique.json',text:json(nb)},{path:'pieces.json',text:json(aggregate(S.pieces,nb))}],[]).then(function(){

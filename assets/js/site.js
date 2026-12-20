@@ -163,6 +163,29 @@ function viewContact(){
  ap(ct,l,pn);w.appendChild(ct);return root;
 }
 
+/* Statistiques d'audience : GoatCounter, sans cookie. Actives seulement si un code est saisi dans « Ma boutique ». */
+let GC=null,gcReady=false,gcLast='';
+function track(){
+ if(!GC||!gcReady||!window.goatcounter||!window.goatcounter.count)return;
+ const p='/'+((location.hash||'#accueil').slice(1)||'accueil');
+ if(p===gcLast)return;gcLast=p;
+ window.goatcounter.count({path:p,title:document.title});
+}
+function initStats(){
+ const c=String(B.goatcounter||'').trim();
+ if(!/^[a-z0-9-]{1,40}$/i.test(c))return;
+ GC=c;
+ const base='https://'+c+'.goatcounter.com';
+ const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+ s.setAttribute('data-goatcounter',base+'/count');s.setAttribute('data-goatcounter-settings','{"no_onload":true}');
+ s.onload=()=>{gcReady=true;track()};document.head.appendChild(s);
+ const el=$('stats'),note='Mesure d’audience sans cookie ni donnée personnelle.';
+ el.textContent=note;el.hidden=false;
+ if(B.compteur!==false)fetch(base+'/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const n=parseInt(String(d&&d.count).replace(/\D/g,''),10);
+  if(n>0)el.textContent=n.toLocaleString('fr-FR')+' visite'+(n>1?'s':'')+' · '+note;
+ }).catch(()=>{});
+}
 function setNav(n){document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.n===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(){
  const r=(location.hash||'#accueil').slice(1);let v,n='accueil';
@@ -171,14 +194,14 @@ function route(){
  else if(r==='contact'){v=viewContact();n='contact'}
  else if(r.indexOf('objet-')===0){v=viewObjet(P.find(p=>p.id===r.slice(6)));n='collection'}
  else v=viewHome();
- const a=$('app');a.textContent='';a.appendChild(v);setNav(n);window.scrollTo(0,0);
+ const a=$('app');a.textContent='';a.appendChild(v);setNav(n);window.scrollTo(0,0);track();
 }
 function start(d){
  D=d;B=d.boutique||{};P=d.pieces||[];SHOWP=B.afficherPrix!==false;
  $('brand').textContent=B.nom||'';$('tag').textContent=B.accroche||'';$('fnom').textContent=B.nom||'';
  $('fdesc').textContent='Des objets chinés un à un, photographiés et décrits. Chaque pièce se découvre, et se raconte de vive voix.';
  $('copy').textContent='© '+new Date().getFullYear()+' '+(B.nom||'');
- window.addEventListener('hashchange',route);route();
+ window.addEventListener('hashchange',route);route();initStats();
 }
 if(window.BRIC_DATA)start(window.BRIC_DATA);
 else fetch('pieces.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$('app').appendChild(h('p','wrap muted','Les pièces ne peuvent pas être chargées pour le moment.'))});
