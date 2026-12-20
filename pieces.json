@@ -11,6 +11,20 @@
  },
  "pieces": [
   {
+   "id": "006",
+   "titre": "Suspension style lampe à pétrole, bois tourné, laiton et opaline",
+   "categorie": "Luminaires",
+   "epoque": "Années 1970-1980",
+   "dimensions": "",
+   "etat": "Bon état d'ensemble : patine d'origine sur le laiton et le bois, aucun éclat visible sur l'opaline. Avec sa verrine intérieure.",
+   "description": "Suspension d'inspiration lampe à pétrole, électrifiée. Le corps central est en bois massif tourné, teinté foncé, cerclé d'une large bague en laiton. Les chaînes portent des boules en bois, et des bras en métal patiné, ornés de motifs végétaux, entourent l'abat-jour en opaline blanche. Une pièce chaleureuse pour un salon, une entrée ou une maison de campagne.",
+   "coeur": false,
+   "photos": [
+    "photos/006-ensemble.jpg",
+    "photos/006-profil.jpg"
+   ]
+  },
+  {
    "id": "005",
    "titre": "Suspension style lampe à pétrole, céramique peinte et opaline",
    "categorie": "Luminaires",
