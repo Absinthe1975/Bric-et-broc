@@ -11,6 +11,21 @@
  },
  "pieces": [
   {
+   "id": "011",
+   "titre": "Lampe en albâtre et abat-jour pagode plissé",
+   "categorie": "Luminaires",
+   "epoque": "Années 1960-1980",
+   "dimensions": "",
+   "etat": "Bon état d'ensemble : pied en albâtre sans éclat visible, abat-jour propre et sans déchirure visible. Fonctionne, câble blanc avec interrupteur au sol.",
+   "description": "Lampe de salon classique, au pied en forme de balustre taillé dans un albâtre blanc veiné de gris et d'ocre. Elle porte un abat-jour pagode en tissu plissé crème, souligné d'une bande vieux rose et de galons dorés. Allumée, la pierre translucide diffuse une lumière très douce.",
+   "coeur": false,
+   "photos": [
+    "photos/011-ensemble.jpg",
+    "photos/011-pied.jpg",
+    "photos/011-abat-jour.jpg"
+   ]
+  },
+  {
    "id": "010",
    "titre": "Grande lampe en opaline marbrée rose et blanc, style lampe à pétrole",
    "categorie": "Luminaires",
