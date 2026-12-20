@@ -11,6 +11,19 @@
  },
  "pieces": [
   {
+   "id": "010",
+   "titre": "Grande lampe en opaline marbrée rose et blanc, style lampe à pétrole",
+   "categorie": "Luminaires",
+   "epoque": "Années 1970-1980",
+   "dimensions": "",
+   "etat": "Bon état d'ensemble : aucun éclat visible sur la verrerie ni sur le bord volanté d'après la photo. Fonctionne, câble blanc avec interrupteur.",
+   "description": "Grande lampe à poser en verre opalin marbré, blanc veiné de rose framboise, dans l'esprit des lampes à pétrole à deux globes. Un pied ventru repose sur un socle en laiton patiné, avec une bague et une molette décorative, et une tulipe assortie, au bord volanté, le surmonte. Allumée, elle donne une lumière douce et rosée, pour un chevet, une commode ou un buffet.",
+   "coeur": false,
+   "photos": [
+    "photos/010-ensemble.jpg"
+   ]
+  },
+  {
    "id": "009",
    "titre": "Console en bois sculpté et plateau en marbre, style Louis XV",
    "categorie": "Mobilier",
