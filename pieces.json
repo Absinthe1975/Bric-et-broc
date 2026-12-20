@@ -10,6 +10,27 @@
  },
  "pieces": [
   {
+   "id": "002",
+   "titre": "Fontaine murale en faïence polychrome, décor floral et mascaron",
+   "categorie": "Décoration murale",
+   "epoque": "Seconde moitié du XXe siècle, style XVIIIe",
+   "dimensions": "",
+   "etat": "Ensemble complet et décor en bon état. Défauts : une fêlure avec un petit trou à l'intérieur du bassin, et de petits éclats ou trous sur son bord arrière (voir les photos).",
+   "description": "Fontaine murale décorative (ancien lavabo de salle à manger) en faïence polychrome, complète : réservoir à couvercle, robinet en métal sortant d'un mascaron en relief, bassin assorti et console murale en bois découpé teinté foncé. Décor peint à la main de fleurs jaunes, mauves et feuillages sur fond crème. Une pièce pleine de charme pour une entrée, une cuisine d'époque ou un jardin d'hiver.\n\nMatériaux : faïence émaillée, métal, bois verni.",
+   "prix": 120,
+   "statut": "disponible",
+   "coeur": false,
+   "photos": [
+    "photos/002-ensemble.jpg",
+    "photos/002-haut.jpg",
+    "photos/002-bassin.jpg",
+    "photos/002-mur.jpg",
+    "photos/002-defaut-fele.jpg",
+    "photos/002-defaut-bord.jpg",
+    "photos/002-defaut-arriere.jpg"
+   ]
+  },
+  {
    "id": "001",
    "titre": "Service Boch Frères La Louvière, modèle Dragon",
    "categorie": "Art de la table",
