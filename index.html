@@ -299,14 +299,6 @@ function viewObjet(p){
  [['Dimensions',p.dimensions],['État',p.etat],['Référence',p.id]].forEach(r=>{if(r[1]){dl.appendChild(h('dt',null,r[0]));dl.appendChild(h('dd',null,r[1]))}});
  i.appendChild(dl);
  if(p.description)i.appendChild(h('p','desc',p.description));
- const c=h('div','cta');
- ap(c,h('h3',null,'Cet objet vous intéresse ?'),h('p',null,'Une question sur cette pièce ? Écrivez-nous, nous vous répondons dès que possible.'));
- const bt=h('div','btns');
- if(https(B.facebook)){const a=lnk(B.facebook,'btn pri','Écrire sur Facebook');a.target='_blank';a.rel='noopener';bt.appendChild(a)}
- if(/@/.test(B.email||''))bt.appendChild(lnk('mailto:'+B.email+'?subject='+encodeURIComponent('Objet '+p.id+' : '+p.titre),'btn','Écrire par e-mail'));
- const cp=h('button','btn','Copier le lien de la pièce');cp.type='button';const ok=h('span','ok');
- cp.addEventListener('click',()=>{const done=()=>{ok.textContent='Lien copié'};const fb=()=>{const t=document.createElement('input');t.value=location.href;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){ok.textContent='Copiez l’adresse du navigateur'}t.remove()};navigator.clipboard?navigator.clipboard.writeText(location.href).then(done,fb):fb()});
- bt.appendChild(cp);c.appendChild(bt);c.appendChild(ok);i.appendChild(c);
  ap(o,g,i);w.appendChild(o);return root;
 }
 
