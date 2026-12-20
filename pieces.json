@@ -6,7 +6,8 @@
   "facebook": "https://www.facebook.com/profile.php?id=61597822225666",
   "email": "",
   "titre": "Des objets qui ont *une histoire* à raconter.",
-  "texte": "Faïences, porcelaines et objets anciens, dénichés et choisis un à un. Ici, rien ne s’achète en un clic : on regarde, et si une pièce vous parle, on en discute."
+  "texte": "Faïences, porcelaines et objets anciens, dénichés et choisis un à un. Ici, rien ne s’achète en un clic : on regarde, et si une pièce vous parle, on en discute.",
+  "afficherPrix": false
  },
  "pieces": [
   {
@@ -17,7 +18,7 @@
    "dimensions": "H 26 cm × Ø 12 cm",
    "etat": "Très bon état, légères traces d'usage dues à l'âge de la pierre. Fonctionne. Installation électrique ancienne : à faire vérifier avant usage.",
    "description": "Lampe de table en albâtre, à la forme d'une urne sur pied (calice), dans une pierre claire à l'aspect translucide une fois allumée. Câble blanc avec interrupteur intégré. Une lumière douce pour un chevet, un buffet ou une console.",
-   "prix": 70,
+   "prix": "",
    "statut": "disponible",
    "coeur": false,
    "photos": [
@@ -35,7 +36,7 @@
    "dimensions": "",
    "etat": "Ensemble complet et décor en bon état. Défauts : une fêlure avec un petit trou à l'intérieur du bassin, et de petits éclats ou trous sur son bord arrière (voir les photos).",
    "description": "Fontaine murale décorative (ancien lavabo de salle à manger) en faïence polychrome, complète : réservoir à couvercle, robinet en métal sortant d'un mascaron en relief, bassin assorti et console murale en bois découpé teinté foncé. Décor peint à la main de fleurs jaunes, mauves et feuillages sur fond crème. Une pièce pleine de charme pour une entrée, une cuisine d'époque ou un jardin d'hiver.\n\nMatériaux : faïence émaillée, métal, bois verni.",
-   "prix": 120,
+   "prix": "",
    "statut": "disponible",
    "coeur": false,
    "photos": [
@@ -56,7 +57,7 @@
    "dimensions": "Assiettes plates : Ø 23 cm",
    "etat": "Traces d'usage. Ébréchés : 5 assiettes creuses, 1 assiette plate, 1 soucoupe (petit éclat).",
    "description": "Service de 29 pièces, décor bleu sur fond blanc : 15 assiettes creuses, 8 assiettes plates, 1 grande verseuse avec couvercle, 1 pot à lait, 1 bol, 3 soucoupes.",
-   "prix": 400,
+   "prix": "",
    "statut": "disponible",
    "coeur": true,
    "photos": [
