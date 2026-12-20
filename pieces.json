@@ -11,6 +11,19 @@
  },
  "pieces": [
   {
+   "id": "009",
+   "titre": "Console en bois sculpté et plateau en marbre, style Louis XV",
+   "categorie": "Mobilier",
+   "epoque": "Seconde moitié du XXe siècle",
+   "dimensions": "",
+   "etat": "Bon état d'ensemble : structure d'aplomb, aucune fissure visible sur le plateau en marbre d'après la photo.",
+   "description": "Console murale de style Louis XV et Régence, en bois sculpté teinté foncé, surmontée d'un plateau en marbre veiné beige et rosé. La ceinture est ajourée d'une coquille centrale et d'enroulements feuillagés. Les pieds cambrés sont ornés de feuilles d'acanthe et terminés par des griffes qui serrent une boule. Elle s'accorde avec le miroir rocaille de la collection.",
+   "coeur": false,
+   "photos": [
+    "photos/009-ensemble.jpg"
+   ]
+  },
+  {
    "id": "008",
    "titre": "Miroir mural rocaille en bois sculpté, style Louis XV",
    "categorie": "Décoration murale",
