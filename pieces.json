@@ -11,6 +11,21 @@
  },
  "pieces": [
   {
+   "id": "012",
+   "titre": "Grande lampe « galets » en céramique émaillée taupe",
+   "categorie": "Luminaires",
+   "epoque": "Contemporaine",
+   "dimensions": "",
+   "etat": "Fonctionne, douille E27. Un fêle en arc de cercle sur le bas de la base en céramique, bien visible sur la photo, qui peut se tourner côté mur. Quelques légères traces d'usage sur le bord de l'abat-jour.",
+   "description": "Grande lampe de table au pied sculptural, formé d'un empilement de galets en céramique émaillée, taupe et brun glacé, avec des reflets métallisés. Elle porte un large abat-jour conique en tissu taupe assorti. Une étiquette Koralcoa est collée sur la douille.",
+   "coeur": false,
+   "photos": [
+    "photos/012-ensemble.jpg",
+    "photos/012-fele.jpg",
+    "photos/012-douille.jpg"
+   ]
+  },
+  {
    "id": "011",
    "titre": "Lampe en albâtre et abat-jour pagode plissé",
    "categorie": "Luminaires",
