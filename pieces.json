@@ -11,6 +11,20 @@
  },
  "pieces": [
   {
+   "id": "013",
+   "titre": "Ensemble console et miroir de style Louis XV, bois sculpté et marbre",
+   "categorie": "Mobilier",
+   "epoque": "Seconde moitié du XXe siècle (années 1950-1980)",
+   "dimensions": "",
+   "etat": "Bon état d'ensemble d'après les photos : console d'aplomb, aucune fissure visible sur le plateau en marbre, aucun défaut visible sur la glace ni sur le cadre du miroir.",
+   "description": "Ensemble coordonné de style Louis XV et rocaille, pour donner du caractère à une entrée, un couloir ou un salon. La console, en bois sculpté teinté foncé, porte un plateau en marbre veiné beige et rosé. Sa ceinture est ajourée d'une coquille centrale et d'enroulements feuillagés, et ses pieds cambrés, ornés de feuilles d'acanthe, finissent en griffes qui serrent une boule. Le miroir mural, de forme violonée, est en bois sculpté teinté assorti, avec un fronton ajouré à coquille et une coquille répétée en partie basse. Les deux pièces se présentent aussi séparément dans la collection.",
+   "coeur": true,
+   "photos": [
+    "photos/009-ensemble.jpg",
+    "photos/008-ensemble.jpg"
+   ]
+  },
+  {
    "id": "012",
    "titre": "Grande lampe « galets » en céramique émaillée taupe",
    "categorie": "Luminaires",
