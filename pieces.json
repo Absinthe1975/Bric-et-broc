@@ -11,6 +11,25 @@
  },
  "pieces": [
   {
+   "id": "004",
+   "titre": "Lampe space age en verre opalin rouge",
+   "categorie": "Luminaires",
+   "epoque": "Fin des années 1960",
+   "dimensions": "H 22 cm × Ø 18 cm",
+   "etat": "Très bon état : verre brillant, sans fêle ni éclat visible. Traces d'usage sur la feutrine du dessous et sur le câble. Fonctionne. Installation électrique ancienne (câble d'origine, prise ancienne) : à faire vérifier avant usage. Vendue sans ampoule (douille à baïonnette B22).",
+   "description": "Lampe à poser de style space age, en verre opalin soufflé : un globe ouvert, rouge vif à l'extérieur et blanc à l'intérieur, posé sur un pied sculptural à anneaux empilés. Attribuée à Herwig et Frank Sterckx, verrerie belge De Rupel (Boom). Une pièce graphique qui met une touche de couleur dans un salon ou sur un buffet.",
+   "prix": "",
+   "statut": "disponible",
+   "coeur": false,
+   "photos": [
+    "photos/004-illustration.jpg",
+    "photos/004-ensemble.jpg",
+    "photos/004-dessus.jpg",
+    "photos/004-cable.jpg",
+    "photos/004-dessous.jpg"
+   ]
+  },
+  {
    "id": "003",
    "titre": "Lampe de table vintage en albâtre, forme urne",
    "categorie": "Luminaires",
