@@ -1,0 +1,26 @@
+# Bric à Broc
+
+Vitrine d'objets anciens. Site statique, hébergé par GitHub Pages.
+
+## Organisation du dépôt
+
+```
+index.html              page unique du site (accueil, collection, fiche, contact)
+assets/css/site.css     styles
+assets/js/site.js       code du site
+boutique.json           réglages : nom, accroche, lieu, lien Facebook, textes d'accueil
+pieces.json             liste publique des pièces, GÉNÉRÉE par le panneau : ne pas modifier à la main
+pieces/
+  013-ensemble-console-et-miroir.../
+    piece.json          les informations de la pièce
+    photos/01.jpg …     ses photos, dans l'ordre d'affichage
+admin/index.html        panneau de gestion (ajouter, modifier, masquer, supprimer)
+```
+
+Chaque pièce unique a son propre dossier `pieces/NNN-titre/`. Le numéro `NNN` ne change jamais, même si le titre est modifié. Supprimer une pièce supprime son dossier entier.
+
+## Panneau de gestion
+
+Adresse : `/admin/` sur le site. Il se connecte à GitHub avec un jeton personnel limité à ce dépôt, et enregistre chaque modification dans un seul commit. `pieces.json` est regénéré à chaque enregistrement.
+
+Le site n'affiche ni prix ni mention de vente : ces informations ne sont pas stockées dans le dépôt.

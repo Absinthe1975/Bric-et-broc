@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bric à Broc · Gestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f8f3ea;--card:#fcfaf5;--ink:#2b211c;--muted:#6b5d54;--line:#e3d8c8;--accent:#a74a22;--accent-ink:#fff;--danger:#a3261b;--ok:#2f6b3a;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font:500 1.25rem var(--serif)}
+.brand small{font:500 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+.top nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{padding-top:28px;padding-bottom:80px}
+.btn{font:600 .92rem var(--sans);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+.btn:hover{border-color:#cdbfa9}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{filter:brightness(.94)}
+.btn.dng{color:var(--danger);border-color:#e5c2bd}
+.btn.sm{padding:6px 11px;font-size:.85rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.bar h1{font-size:1.7rem}
+.note{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;max-width:640px}
+.panel.wide{max-width:none}
+label{display:block;font-weight:600;font-size:.88rem;margin:16px 0 6px}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=password],input[type=email],input[type=url],textarea,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:14px 0 0}
+.check input{margin-top:5px;accent-color:var(--accent)}
+.hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+ol{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .ph{aspect-ratio:4/3;background:#efe6d6;display:grid;place-items:center;color:var(--muted);font-size:.85rem;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1rem;overflow-wrap:anywhere}
+.card .meta{color:var(--muted);font-size:.8rem}
+.card .act{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:2px 8px;border:1px solid var(--line);margin-right:4px}
+.tag.c{color:var(--accent);border-color:#e3c3b3}.tag.m{color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}
+.ph2{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;position:relative}
+.ph2 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.ph2 .ctl{display:flex;gap:4px;padding:6px;justify-content:space-between}
+.ph2 .ctl button{border:1px solid var(--line);background:var(--card);border-radius:5px;cursor:pointer;padding:3px 8px;font:inherit;font-size:.85rem}
+.ph2 .first{position:absolute;left:6px;top:6px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;border-radius:4px;padding:2px 7px}
+.ph2 .new{position:absolute;right:6px;top:6px;background:var(--ok);color:#fff;font-size:.7rem;font-weight:600;border-radius:4px;padding:2px 7px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.sp{flex:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:11px 18px;border-radius:8px;max-width:min(92vw,560px);font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.on{opacity:1}#toast.err{background:var(--danger)}
+#busy{position:fixed;inset:0;background:rgba(248,243,234,.82);display:none;place-items:center;z-index:30;font-weight:600}
+#busy.on{display:grid}
+.empty{border:1px dashed #cdbfa9;border-radius:8px;padding:34px;text-align:center;color:var(--muted)}
+@media (max-width:640px){.row{grid-template-columns:1fr}.panel{padding:16px}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand">Bric à Broc<small>Gestion</small></div>
+ <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<div id="busy" role="alert"><span id="busymsg">Un instant…</span></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+/* ---------- utilitaires ---------- */
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var enc=new TextEncoder(),dec=new TextDecoder();
+function b64(bytes){var s='',n=0x8000;for(var i=0;i<bytes.length;i+=n)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+n));return btoa(s)}
+function unb64(t){var s=atob(String(t).replace(/\s/g,'')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function slug(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,'')}
+function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+var toastT;
+function toast(m,err){var t=$('#toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},err?7000:4500)}
+function busy(m){var b=$('#busy');if(m){$('#busymsg').textContent=m;b.className='on'}else b.className=''}
+
+/* ---------- configuration (stockée sur cet appareil) ---------- */
+var LS='bricAdmin.v1';
+var cfg={owner:'Absinthe1975',repo:'Bric-et-broc',branch:'main',token:''};
+try{var sv=JSON.parse(localStorage.getItem(LS)||'{}');for(var k in sv)if(k in cfg)cfg[k]=sv[k]}catch(e){}
+function saveCfg(remember){try{localStorage.setItem(LS,JSON.stringify(remember?cfg:{owner:cfg.owner,repo:cfg.repo,branch:cfg.branch}))}catch(e){}}
+
+/* ---------- API GitHub ---------- */
+function gh(path,opts){
+ opts=opts||{};
+ var h={'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+ if(opts.body)h['Content-Type']='application/json';
+ return fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
+  if(r.ok)return r.status===204?null:r.json();
+  return r.json().catch(function(){return {}}).then(function(j){
+   var m=r.status===401?'Jeton refusé ou expiré. Crée-en un nouveau (voir l’aide sur l’écran de connexion).':
+        (r.status===403||r.status===404)?'Accès refusé ou dépôt introuvable. Vérifie le nom du dépôt et que le jeton a la permission « Contents : Read and write » sur ce dépôt.':
+        'Erreur GitHub '+r.status+(j.message?' : '+j.message:'');
+   var e=new Error(m);e.status=r.status;throw e;
+  });
+ });
+}
+
+/* ---------- état du dépôt ---------- */
+var S=null;
+var PUB=['id','titre','categorie','epoque','dimensions','etat','description','coeur','photos'];
+function pub(d){var o={};PUB.forEach(function(k){o[k]=d[k]!=null?d[k]:(k==='coeur'?false:(k==='photos'?[]:''))});return o}
+function json(o){return JSON.stringify(o,null,1)+'\n'}
+function aggregate(pieces,boutique){
+ var vis=pieces.filter(function(p){return p.data.visible!==false}).sort(function(a,b){return b.data.id<a.data.id?-1:b.data.id>a.data.id?1:0}).map(function(p){return pub(p.data)});
+ var b={};for(var k in boutique)b[k]=boutique[k];b.afficherPrix=false;
+ return {boutique:b,pieces:vis};
+}
+function load(){
+ var head,paths;
+ return gh('/git/ref/heads/'+encodeURIComponent(cfg.branch)).then(function(ref){
+  head=ref.object.sha;return gh('/git/commits/'+head);
+ }).then(function(c){return gh('/git/trees/'+c.tree.sha+'?recursive=1')}).then(function(t){
+  var blobs=t.tree.filter(function(x){return x.type==='blob'});
+  paths=blobs.map(function(x){return x.path});
+  var rd=function(x){return gh('/git/blobs/'+x.sha).then(function(b){return JSON.parse(dec.decode(unb64(b.content)))})};
+  var pj=blobs.filter(function(x){return /^pieces\/[^\/]+\/piece\.json$/.test(x.path)});
+  var bj=blobs.filter(function(x){return x.path==='boutique.json'})[0];
+  return Promise.all([Promise.all(pj.map(function(x){return rd(x).then(function(d){return {folder:x.path.split('/')[1],data:d}})})),bj?rd(bj):Promise.resolve({})]);
+ }).then(function(r){
+  var pieces=r[0].sort(function(a,b){return b.data.id<a.data.id?-1:b.data.id>a.data.id?1:0});
+  S={head:head,paths:paths,boutique:r[1],pieces:pieces};
+ });
+}
+/* Un seul commit pour tout : fichiers ajoutés/modifiés et fichiers supprimés. */
+function commit(message,files,deletes){
+ var base,entries=[];
+ return gh('/git/ref/heads/'+encodeURIComponent(cfg.branch)).then(function(ref){
+  if(ref.object.sha!==S.head){var e=new Error('CONFLIT');e.conflit=true;throw e}
+  return gh('/git/commits/'+S.head);
+ }).then(function(c){
+  base=c.tree.sha;
+  return files.reduce(function(p,f){return p.then(function(){
+   var bytes=f.bytes||enc.encode(f.text);
+   return gh('/git/blobs',{method:'POST',body:{content:b64(bytes),encoding:'base64'}}).then(function(b){entries.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})});
+  })},Promise.resolve());
+ }).then(function(){
+  deletes.forEach(function(p){entries.push({path:p,mode:'100644',type:'blob',sha:null})});
+  return gh('/git/trees',{method:'POST',body:{base_tree:base,tree:entries}});
+ }).then(function(t){return gh('/git/commits',{method:'POST',body:{message:message,tree:t.sha,parents:[S.head]}})}).then(function(c){
+  return gh('/git/refs/heads/'+encodeURIComponent(cfg.branch),{method:'PATCH',body:{sha:c.sha}}).then(function(){
+   S.head=c.sha;
+   var del={};deletes.forEach(function(p){del[p]=1});
+   var set={};S.paths.forEach(function(p){if(!del[p])set[p]=1});files.forEach(function(f){set[f.path]=1});
+   S.paths=Object.keys(set);
+  });
+ });
+}
+function fail(e){
+ busy();
+ if(e&&e.conflit){
+  busy('Le site a changé entre-temps, rechargement…');
+  load().then(function(){busy();E=null;go('list');toast('Le dépôt a été modifié ailleurs depuis ton dernier chargement. La liste est rechargée : vérifie-la, puis refais ta modification.',true)}).catch(function(x){busy();toast(x.message,true)});
+  return;
+ }
+ toast((e&&e.message)||'Une erreur est survenue.',true);
+}
+
+/* ---------- photos ---------- */
+function shrink(file){
+ return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(bmp){
+  var M=1400,k=Math.min(1,M/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.round(bmp.width*k));cv.height=Math.max(1,Math.round(bmp.height*k));
+  var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bmp,0,0,cv.width,cv.height);
+  return new Promise(function(r){cv.toBlob(r,'image/jpeg',.86)});
+ }).then(function(blob){return blob.arrayBuffer().then(function(ab){return {url:URL.createObjectURL(blob),bytes:new Uint8Array(ab)}})});
+}
+function rawUrl(path){return 'https://raw.githubusercontent.com/'+cfg.owner+'/'+cfg.repo+'/'+cfg.branch+'/'+path+'?v='+(S?S.head.slice(0,7):'')}
+function siteUrl(){return 'https://'+cfg.owner.toLowerCase()+'.github.io/'+cfg.repo+'/'}
+
+/* ---------- vues ---------- */
+var view='connect',E=null;
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){
+ var nav=$('#nav'),app=$('#app');
+ nav.innerHTML=S?'<a class="btn sm" href="'+esc(siteUrl())+'" target="_blank" rel="noopener">Voir le site</a><button class="btn sm" type="button" data-act="logout">Se déconnecter</button>':'';
+ if(!S||view==='connect')return vConnect(app);
+ if(view==='edit')return vEdit(app);
+ if(view==='shop')return vShop(app);
+ vList(app);
+}
+document.addEventListener('click',function(ev){
+ var b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
+ var a=b.getAttribute('data-act'),i=b.getAttribute('data-i');
+ if(a==='logout'){S=null;cfg.token='';saveCfg(false);go('connect')}
+ else if(a==='new')newPiece();
+ else if(a==='edit')editPiece(+i);
+ else if(a==='del')delPiece(+i);
+ else if(a==='shop')go('shop');
+ else if(a==='back'){E=null;go('list')}
+ else if(a==='up'||a==='down')movePhoto(+i,a==='up'?-1:1);
+ else if(a==='rm')removePhoto(+i);
+});
+
+function vConnect(app){
+ app.innerHTML='<div class="bar"><h1>Connexion</h1></div>'+
+ '<div class="panel"><p style="margin-top:0">Ce panneau modifie directement ton site : il ajoute, change ou supprime des pièces sur GitHub. Il lui faut un <b>jeton d’accès</b>, que tu crées une seule fois.</p>'+
+ '<form id="f" autocomplete="off">'+
+ '<div class="row"><div><label for="o">Compte GitHub</label><input type="text" id="o" value="'+esc(cfg.owner)+'" required></div><div><label for="r">Dépôt</label><input type="text" id="r" value="'+esc(cfg.repo)+'" required></div></div>'+
+ '<label for="t">Jeton d’accès</label><input type="password" id="t" value="'+esc(cfg.token)+'" required placeholder="github_pat_…" autocomplete="off">'+
+ '<label class="check"><input type="checkbox" id="rem" '+(cfg.token?'checked':'checked')+'><span>Mémoriser le jeton sur cet appareil<br><span class="hint">À ne pas faire sur un ordinateur partagé. Le bouton « Se déconnecter » l’efface.</span></span></label>'+
+ '<div class="foot"><button class="btn pri" type="submit">Se connecter</button></div></form>'+
+ '<details open><summary>Comment créer le jeton (5 minutes, une seule fois)</summary><ol>'+
+ '<li>Connecte-toi à GitHub, puis ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création d’un jeton</a>.</li>'+
+ '<li><b>Token name</b> : « Bric à Broc gestion ». <b>Expiration</b> : au choix (90 jours, ou plus long).</li>'+
+ '<li><b>Repository access</b> : « Only select repositories », puis choisis <b>'+esc(cfg.repo)+'</b>.</li>'+
+ '<li><b>Permissions</b> → « Repository permissions » → <b>Contents</b> : « Read and write ».</li>'+
+ '<li>Clique sur « Generate token », copie le jeton affiché et colle-le ci-dessus. GitHub ne l’affiche qu’une fois.</li></ol>'+
+ '<p class="hint">Le jeton ne donne accès qu’à ce dépôt. Garde-le pour toi : quiconque l’a peut modifier ton site.</p></details></div>';
+ $('#f').addEventListener('submit',function(e){
+  e.preventDefault();
+  cfg.owner=$('#o').value.trim();cfg.repo=$('#r').value.trim();cfg.token=$('#t').value.trim();
+  busy('Connexion à GitHub…');
+  load().then(function(){saveCfg($('#rem').checked);busy();go('list')}).catch(function(x){busy();S=null;toast(x.message,true)});
+ });
+}
+
+function vList(app){
+ var n=S.pieces.length;
+ var h='<div class="bar"><div><h1>Mes pièces</h1><p class="note">'+n+' pièce'+(n>1?'s':'')+'. Une modification apparaît sur le site 1 à 2 minutes après son enregistrement.</p></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-act="shop">Ma boutique</button><button class="btn pri" type="button" data-act="new">+ Ajouter une pièce</button></div></div>';
+ if(!n)h+='<div class="empty">Aucune pièce pour l’instant. Ajoute la première.</div>';
+ else{
+  h+='<div class="grid">'+S.pieces.map(function(p,i){
+   var d=p.data,ph=d.photos&&d.photos[0];
+   return '<article class="card"><div class="ph">'+(ph?'<img src="'+esc(rawUrl(ph))+'" alt="" loading="lazy">':'Pas de photo')+'</div><div class="bd">'+
+    '<div>'+(d.coeur?'<span class="tag c">Coup de cœur</span>':'')+(d.visible===false?'<span class="tag m">Masquée</span>':'')+'</div>'+
+    '<h3>'+esc(d.titre)+'</h3><div class="meta">N° '+esc(d.id)+(d.categorie?' · '+esc(d.categorie):'')+' · '+(d.photos?d.photos.length:0)+' photo'+((d.photos&&d.photos.length>1)?'s':'')+'</div>'+
+    '<div class="act"><button class="btn sm" type="button" data-act="edit" data-i="'+i+'">Modifier</button><button class="btn sm dng" type="button" data-act="del" data-i="'+i+'">Supprimer</button></div></div></article>';
+  }).join('')+'</div>';
+ }
+ app.innerHTML=h;
+}
+
+function nextId(){var m=0;S.pieces.forEach(function(p){var n=parseInt(p.data.id,10);if(n>m)m=n});return pad(m+1,3)}
+function newPiece(){
+ E={isNew:true,folder:null,id:nextId(),d:{titre:'',categorie:'',epoque:'',dimensions:'',etat:'',description:'',coeur:false,visible:true},photos:[],removed:[]};
+ go('edit');
+}
+function editPiece(i){
+ var p=S.pieces[i],d=p.data;
+ E={isNew:false,folder:p.folder,id:d.id,idx:i,d:{titre:d.titre||'',categorie:d.categorie||'',epoque:d.epoque||'',dimensions:d.dimensions||'',etat:d.etat||'',description:d.description||'',coeur:!!d.coeur,visible:d.visible!==false},
+  photos:(d.photos||[]).map(function(ph){return {path:ph,url:rawUrl(ph)}}),removed:[]};
+ go('edit');
+}
+function readForm(){
+ ['titre','categorie','epoque','dimensions','etat','description'].forEach(function(k){E.d[k]=$('#f_'+k).value.trim()});
+ E.d.coeur=$('#f_coeur').checked;E.d.visible=!$('#f_masque').checked;
+}
+function vEdit(app){
+ var cats={};S.pieces.forEach(function(p){if(p.data.categorie)cats[p.data.categorie]=1});['Luminaires','Art de la table','Décoration murale','Mobilier','Céramique'].forEach(function(c){cats[c]=1});
+ var d=E.d;
+ app.innerHTML='<div class="bar"><div><h1>'+(E.isNew?'Nouvelle pièce':'Modifier la pièce')+' <span style="color:var(--muted);font-size:1rem">N° '+esc(E.id)+'</span></h1>'+
+ '<p class="note">Le site n’affiche ni prix ni mention de vente : ne les écris pas dans les textes.</p></div><button class="btn" type="button" data-act="back">← Retour à la liste</button></div>'+
+ '<div class="panel wide"><form id="pf" autocomplete="off">'+
+ '<label for="f_titre">Titre</label><input type="text" id="f_titre" value="'+esc(d.titre)+'" required maxlength="140">'+
+ '<div class="row"><div><label for="f_categorie">Catégorie</label><input type="text" id="f_categorie" list="cats" value="'+esc(d.categorie)+'"><datalist id="cats">'+Object.keys(cats).sort().map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></div>'+
+ '<div><label for="f_epoque">Époque <span class="opt">(facultatif)</span></label><input type="text" id="f_epoque" value="'+esc(d.epoque)+'" placeholder="Années 1970"></div></div>'+
+ '<label for="f_dimensions">Dimensions <span class="opt">(facultatif)</span></label><input type="text" id="f_dimensions" value="'+esc(d.dimensions)+'" placeholder="H 26 × L 12 cm">'+
+ '<label for="f_etat">État <span class="opt">(sois précis sur les défauts)</span></label><textarea id="f_etat" style="min-height:90px">'+esc(d.etat)+'</textarea>'+
+ '<label for="f_description">Description</label><textarea id="f_description">'+esc(d.description)+'</textarea>'+
+ '<label>Photos <span class="opt">(la première sert d’image principale ; elles sont réduites automatiquement)</span></label>'+
+ '<div id="phs" class="photos"></div>'+
+ '<div style="margin-top:10px"><input type="file" id="addph" accept="image/*" multiple hidden><button class="btn sm" type="button" id="addbtn">+ Ajouter des photos</button></div>'+
+ '<label class="check"><input type="checkbox" id="f_coeur" '+(d.coeur?'checked':'')+'><span>Coup de cœur<br><span class="hint">Mise en avant sur la page d’accueil.</span></span></label>'+
+ '<label class="check"><input type="checkbox" id="f_masque" '+(d.visible===false?'checked':'')+'><span>Masquer du site<br><span class="hint">La pièce reste dans la liste mais n’apparaît plus sur le site. Les fichiers restent lisibles dans le dépôt GitHub s’il est public.</span></span></label>'+
+ '<div class="foot"><button class="btn pri" type="submit">Enregistrer et publier</button><button class="btn" type="button" data-act="back">Annuler</button><span class="sp"></span>'+
+ (E.isNew?'':'<button class="btn dng" type="button" data-act="del" data-i="'+E.idx+'">Supprimer cette pièce</button>')+'</div></form></div>';
+ drawPhotos();
+ $('#addbtn').addEventListener('click',function(){$('#addph').click()});
+ $('#addph').addEventListener('change',function(ev){
+  var fs=[].slice.call(ev.target.files);if(!fs.length)return;
+  readForm();busy('Préparation des photos…');
+  fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(r){E.photos.push({path:null,url:r.url,bytes:r.bytes})})})},Promise.resolve()).then(function(){busy();render()}).catch(function(){busy();toast('Une photo n’a pas pu être lue. Essaie avec un fichier JPEG ou PNG.',true);render()});
+ });
+ $('#pf').addEventListener('submit',function(e){e.preventDefault();savePiece()});
+}
+function drawPhotos(){
+ var box=$('#phs');
+ if(!E.photos.length){box.innerHTML='<p class="hint" style="grid-column:1/-1">Aucune photo pour l’instant.</p>';return}
+ box.innerHTML=E.photos.map(function(p,i){
+  return '<div class="ph2"><img src="'+esc(p.url)+'" alt="Photo '+(i+1)+'">'+(i===0?'<span class="first">Principale</span>':'')+(p.path?'':'<span class="new">Nouvelle</span>')+
+  '<div class="ctl"><button type="button" data-act="up" data-i="'+i+'" aria-label="Avancer" '+(i===0?'disabled':'')+'>←</button><button type="button" data-act="down" data-i="'+i+'" aria-label="Reculer" '+(i===E.photos.length-1?'disabled':'')+'>→</button><button type="button" data-act="rm" data-i="'+i+'" aria-label="Retirer la photo">✕</button></div></div>';
+ }).join('');
+}
+function movePhoto(i,dx){var j=i+dx;if(j<0||j>=E.photos.length)return;readForm();var t=E.photos[i];E.photos[i]=E.photos[j];E.photos[j]=t;drawPhotos()}
+function removePhoto(i){var p=E.photos.splice(i,1)[0];if(p.path)E.removed.push(p.path);else URL.revokeObjectURL(p.url);drawPhotos()}
+
+function savePiece(){
+ readForm();
+ if(!E.d.titre){toast('Le titre est obligatoire.',true);return}
+ if(!E.photos.length&&!confirm('Cette pièce n’a aucune photo. L’enregistrer quand même ?'))return;
+ var folder=E.isNew?E.id+'-'+(slug(E.d.titre)||'piece'):E.folder;
+ var maxN=0,all=E.photos.map(function(p){return p.path}).concat(E.removed);
+ all.forEach(function(p){if(!p)return;var m=/\/(\d+)\.jpg$/.exec(p);if(m&&+m[1]>maxN)maxN=+m[1]});
+ var files=[],order=[];
+ E.photos.forEach(function(p){
+  if(p.path){order.push(p.path)}else{maxN++;var path='pieces/'+folder+'/photos/'+pad(maxN,2)+'.jpg';files.push({path:path,bytes:p.bytes});order.push(path)}
+ });
+ var data={id:E.id,titre:E.d.titre,categorie:E.d.categorie,epoque:E.d.epoque,dimensions:E.d.dimensions,etat:E.d.etat,description:E.d.description,coeur:E.d.coeur,visible:E.d.visible,photos:order};
+ files.push({path:'pieces/'+folder+'/piece.json',text:json(data)});
+ var next=S.pieces.filter(function(p){return p.folder!==folder});next.push({folder:folder,data:data});
+ next.sort(function(a,b){return b.data.id<a.data.id?-1:b.data.id>a.data.id?1:0});
+ files.push({path:'pieces.json',text:json(aggregate(next,S.boutique))});
+ busy('Publication en cours…');
+ commit((E.isNew?'Ajout : ':'Modification : ')+data.titre,files,E.removed.slice()).then(function(){
+  S.pieces=next;busy();E=null;go('list');toast('Enregistré. Le site se met à jour dans 1 à 2 minutes.');
+ }).catch(fail);
+}
+function delPiece(i){
+ var p=S.pieces[i];if(!p)return;
+ if(!confirm('Supprimer définitivement « '+p.data.titre+' » et toutes ses photos ?\n\nSi tu veux seulement la retirer du site, utilise plutôt « Masquer du site ».'))return;
+ var prefix='pieces/'+p.folder+'/';
+ var dels=S.paths.filter(function(x){return x.indexOf(prefix)===0});
+ var next=S.pieces.filter(function(_,k){return k!==i});
+ busy('Suppression en cours…');
+ commit('Suppression : '+p.data.titre,[{path:'pieces.json',text:json(aggregate(next,S.boutique))}],dels).then(function(){
+  S.pieces=next;busy();E=null;go('list');toast('Pièce supprimée. Le site se met à jour dans 1 à 2 minutes.');
+ }).catch(fail);
+}
+
+function vShop(app){
+ var b=S.boutique||{};
+ var fld=function(id,l,v,t,ph){return '<label for="s_'+id+'">'+l+'</label><input type="'+(t||'text')+'" id="s_'+id+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'};
+ app.innerHTML='<div class="bar"><h1>Ma boutique</h1><button class="btn" type="button" data-act="back">← Retour à la liste</button></div>'+
+ '<div class="panel"><form id="sf" autocomplete="off">'+fld('nom','Nom',b.nom)+fld('accroche','Accroche (sous le nom)',b.accroche)+fld('ville','Lieu',b.ville,'text','Onnaing (59264)')+
+ fld('facebook','Lien de la page Facebook',b.facebook,'url')+fld('email','E-mail de contact (facultatif, visible sur le site)',b.email,'email')+
+ '<label for="s_titre">Titre de l’accueil</label><input type="text" id="s_titre" value="'+esc(b.titre||'')+'"><p class="hint">Entoure des mots d’étoiles pour les mettre en italique : *une histoire*.</p>'+
+ '<label for="s_texte">Texte de l’accueil</label><textarea id="s_texte" style="min-height:100px">'+esc(b.texte||'')+'</textarea>'+
+ '<div class="foot"><button class="btn pri" type="submit">Enregistrer et publier</button><button class="btn" type="button" data-act="back">Annuler</button></div></form></div>';
+ $('#sf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var nb={};for(var k in b)nb[k]=b[k];
+  ['nom','accroche','ville','facebook','email','titre','texte'].forEach(function(k){nb[k]=$('#s_'+k).value.trim()});
+  delete nb.afficherPrix;
+  busy('Publication en cours…');
+  commit('Modification de la boutique',[{path:'boutique.json',text:json(nb)},{path:'pieces.json',text:json(aggregate(S.pieces,nb))}],[]).then(function(){
+   S.boutique=nb;busy();go('list');toast('Enregistré. Le site se met à jour dans 1 à 2 minutes.');
+  }).catch(fail);
+ });
+}
+
+/* ---------- démarrage : si un jeton est mémorisé, on se connecte seul ---------- */
+render();
+if(cfg.token){busy('Connexion à GitHub…');load().then(function(){busy();go('list')}).catch(function(x){busy();S=null;go('connect');toast(x.message,true)})}
+})();
+</script>
+</body>
+</html>

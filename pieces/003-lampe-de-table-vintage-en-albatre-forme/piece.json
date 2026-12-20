@@ -1,0 +1,17 @@
+{
+ "id": "003",
+ "titre": "Lampe de table vintage en albâtre, forme urne",
+ "categorie": "Luminaires",
+ "epoque": "Années 1970",
+ "dimensions": "H 26 cm × Ø 12 cm",
+ "etat": "Très bon état, légères traces d'usage dues à l'âge de la pierre. Fonctionne. Installation électrique ancienne : à faire vérifier avant usage.",
+ "description": "Lampe de table en albâtre, à la forme d'une urne sur pied (calice), dans une pierre claire à l'aspect translucide une fois allumée. Câble blanc avec interrupteur intégré. Une lumière douce pour un chevet, un buffet ou une console.",
+ "coeur": false,
+ "visible": true,
+ "photos": [
+  "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/01.jpg",
+  "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/02.jpg",
+  "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/03.jpg",
+  "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/04.jpg"
+ ]
+}

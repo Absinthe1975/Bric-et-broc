@@ -20,8 +20,8 @@
    "description": "Ensemble coordonné de style Louis XV et rocaille, pour donner du caractère à une entrée, un couloir ou un salon. La console, en bois sculpté teinté foncé, porte un plateau en marbre veiné beige et rosé. Sa ceinture est ajourée d'une coquille centrale et d'enroulements feuillagés, et ses pieds cambrés, ornés de feuilles d'acanthe, finissent en griffes qui serrent une boule. Le miroir mural, de forme violonée, est en bois sculpté teinté assorti, avec un fronton ajouré à coquille et une coquille répétée en partie basse. Les deux pièces se présentent aussi séparément dans la collection.",
    "coeur": true,
    "photos": [
-    "photos/009-ensemble.jpg",
-    "photos/008-ensemble.jpg"
+    "pieces/013-ensemble-console-et-miroir-de-style-loui/photos/01.jpg",
+    "pieces/013-ensemble-console-et-miroir-de-style-loui/photos/02.jpg"
    ]
   },
   {
@@ -34,9 +34,9 @@
    "description": "Grande lampe de table au pied sculptural, formé d'un empilement de galets en céramique émaillée, taupe et brun glacé, avec des reflets métallisés. Elle porte un large abat-jour conique en tissu taupe assorti. Une étiquette Koralcoa est collée sur la douille.",
    "coeur": false,
    "photos": [
-    "photos/012-ensemble.jpg",
-    "photos/012-fele.jpg",
-    "photos/012-douille.jpg"
+    "pieces/012-grande-lampe-galets-en-ceramique-emaille/photos/01.jpg",
+    "pieces/012-grande-lampe-galets-en-ceramique-emaille/photos/02.jpg",
+    "pieces/012-grande-lampe-galets-en-ceramique-emaille/photos/03.jpg"
    ]
   },
   {
@@ -49,9 +49,9 @@
    "description": "Lampe de salon classique, au pied en forme de balustre taillé dans un albâtre blanc veiné de gris et d'ocre. Elle porte un abat-jour pagode en tissu plissé crème, souligné d'une bande vieux rose et de galons dorés. Allumée, la pierre translucide diffuse une lumière très douce.",
    "coeur": false,
    "photos": [
-    "photos/011-ensemble.jpg",
-    "photos/011-pied.jpg",
-    "photos/011-abat-jour.jpg"
+    "pieces/011-lampe-en-albatre-et-abat-jour-pagode-pli/photos/01.jpg",
+    "pieces/011-lampe-en-albatre-et-abat-jour-pagode-pli/photos/02.jpg",
+    "pieces/011-lampe-en-albatre-et-abat-jour-pagode-pli/photos/03.jpg"
    ]
   },
   {
@@ -64,7 +64,7 @@
    "description": "Grande lampe à poser en verre opalin marbré, blanc veiné de rose framboise, dans l'esprit des lampes à pétrole à deux globes. Un pied ventru repose sur un socle en laiton patiné, avec une bague et une molette décorative, et une tulipe assortie, au bord volanté, le surmonte. Allumée, elle donne une lumière douce et rosée, pour un chevet, une commode ou un buffet.",
    "coeur": false,
    "photos": [
-    "photos/010-ensemble.jpg"
+    "pieces/010-grande-lampe-en-opaline-marbree-rose-et/photos/01.jpg"
    ]
   },
   {
@@ -77,7 +77,7 @@
    "description": "Console murale de style Louis XV et Régence, en bois sculpté teinté foncé, surmontée d'un plateau en marbre veiné beige et rosé. La ceinture est ajourée d'une coquille centrale et d'enroulements feuillagés. Les pieds cambrés sont ornés de feuilles d'acanthe et terminés par des griffes qui serrent une boule. Elle s'accorde avec le miroir rocaille de la collection.",
    "coeur": false,
    "photos": [
-    "photos/009-ensemble.jpg"
+    "pieces/009-console-en-bois-sculpte-et-plateau-en-ma/photos/01.jpg"
    ]
   },
   {
@@ -90,7 +90,7 @@
    "description": "Miroir mural de forme violonée, en bois sculpté teinté foncé, dans le style Louis XV et rocaille. Le cadre ajouré est coiffé d'un fronton à coquille et feuillages, avec une coquille répétée en partie basse. Sa découpe mouvementée donne du relief au-dessus d'une console, d'une cheminée ou dans une entrée.",
    "coeur": false,
    "photos": [
-    "photos/008-ensemble.jpg"
+    "pieces/008-miroir-mural-rocaille-en-bois-sculpte-st/photos/01.jpg"
    ]
   },
   {
@@ -103,8 +103,8 @@
    "description": "Suspension rustique à trois feux : une large coupole en verre opalin blanc, au bord festonné souligné d'un liseré, posée sur une structure en bois tourné et métal doré ornée de volutes. Ses trois ampoules donnent un éclairage généreux et diffus, pour une cuisine, une véranda ou une salle à manger d'esprit campagne.",
    "coeur": false,
    "photos": [
-    "photos/007-ensemble.jpg",
-    "photos/007-detail.jpg"
+    "pieces/007-lustre-rustique-a-3-feux-coupole-en-opal/photos/01.jpg",
+    "pieces/007-lustre-rustique-a-3-feux-coupole-en-opal/photos/02.jpg"
    ]
   },
   {
@@ -117,8 +117,8 @@
    "description": "Suspension d'inspiration lampe à pétrole, électrifiée. Le corps central est en bois massif tourné, teinté foncé, cerclé d'une large bague en laiton. Les chaînes portent des boules en bois, et des bras en métal patiné, ornés de motifs végétaux, entourent l'abat-jour en opaline blanche. Une pièce chaleureuse pour un salon, une entrée ou une maison de campagne.",
    "coeur": false,
    "photos": [
-    "photos/006-ensemble.jpg",
-    "photos/006-profil.jpg"
+    "pieces/006-suspension-style-lampe-a-petrole-bois-to/photos/01.jpg",
+    "pieces/006-suspension-style-lampe-a-petrole-bois-to/photos/02.jpg"
    ]
   },
   {
@@ -131,8 +131,8 @@
    "description": "Suspension d'inspiration lampe à pétrole. Le réservoir en céramique ou faïence blanche est peint à la main de motifs floraux et d'arabesques foncés, bleu nuit ou brun selon la lumière. Il est surmonté d'une opaline blanche laiteuse, tenue par une monture en métal patiné à volutes et par des chaînes de suspension. À imaginer au-dessus d'une table de salle à manger ou dans une cuisine de campagne.",
    "coeur": false,
    "photos": [
-    "photos/005-ensemble.jpg",
-    "photos/005-contre-jour.jpg"
+    "pieces/005-suspension-style-lampe-a-petrole-ceramiq/photos/01.jpg",
+    "pieces/005-suspension-style-lampe-a-petrole-ceramiq/photos/02.jpg"
    ]
   },
   {
@@ -145,11 +145,11 @@
    "description": "Lampe à poser de style space age, en verre opalin soufflé : un globe ouvert, rouge vif à l'extérieur et blanc à l'intérieur, posé sur un pied sculptural à anneaux empilés. Attribuée à Herwig et Frank Sterckx, verrerie belge De Rupel (Boom). Une pièce graphique qui met une touche de couleur dans un salon ou sur un buffet.",
    "coeur": false,
    "photos": [
-    "photos/004-illustration.jpg",
-    "photos/004-ensemble.jpg",
-    "photos/004-dessus.jpg",
-    "photos/004-cable.jpg",
-    "photos/004-dessous.jpg"
+    "pieces/004-lampe-space-age-en-verre-opalin-rouge/photos/01.jpg",
+    "pieces/004-lampe-space-age-en-verre-opalin-rouge/photos/02.jpg",
+    "pieces/004-lampe-space-age-en-verre-opalin-rouge/photos/03.jpg",
+    "pieces/004-lampe-space-age-en-verre-opalin-rouge/photos/04.jpg",
+    "pieces/004-lampe-space-age-en-verre-opalin-rouge/photos/05.jpg"
    ]
   },
   {
@@ -162,10 +162,10 @@
    "description": "Lampe de table en albâtre, à la forme d'une urne sur pied (calice), dans une pierre claire à l'aspect translucide une fois allumée. Câble blanc avec interrupteur intégré. Une lumière douce pour un chevet, un buffet ou une console.",
    "coeur": false,
    "photos": [
-    "photos/003-illustration.jpg",
-    "photos/003-ensemble.jpg",
-    "photos/003-dessus.jpg",
-    "photos/003-allumee.jpg"
+    "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/01.jpg",
+    "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/02.jpg",
+    "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/03.jpg",
+    "pieces/003-lampe-de-table-vintage-en-albatre-forme/photos/04.jpg"
    ]
   },
   {
@@ -178,13 +178,13 @@
    "description": "Fontaine murale décorative (ancien lavabo de salle à manger) en faïence polychrome, complète : réservoir à couvercle, robinet en métal sortant d'un mascaron en relief, bassin assorti et console murale en bois découpé teinté foncé. Décor peint à la main de fleurs jaunes, mauves et feuillages sur fond crème. Une pièce pleine de charme pour une entrée, une cuisine d'époque ou un jardin d'hiver.\n\nMatériaux : faïence émaillée, métal, bois verni.",
    "coeur": false,
    "photos": [
-    "photos/002-ensemble.jpg",
-    "photos/002-haut.jpg",
-    "photos/002-bassin.jpg",
-    "photos/002-mur.jpg",
-    "photos/002-defaut-fele.jpg",
-    "photos/002-defaut-bord.jpg",
-    "photos/002-defaut-arriere.jpg"
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/01.jpg",
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/02.jpg",
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/03.jpg",
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/04.jpg",
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/05.jpg",
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/06.jpg",
+    "pieces/002-fontaine-murale-en-faience-polychrome-de/photos/07.jpg"
    ]
   },
   {
@@ -197,7 +197,7 @@
    "description": "Service de 29 pièces, décor bleu sur fond blanc : 15 assiettes creuses, 8 assiettes plates, 1 grande verseuse avec couvercle, 1 pot à lait, 1 bol, 3 soucoupes.",
    "coeur": true,
    "photos": [
-    "photos/001-dragon.jpg"
+    "pieces/001-service-boch-freres-la-louviere-modele-d/photos/01.jpg"
    ]
   }
  ]
