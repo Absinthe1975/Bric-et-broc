@@ -415,10 +415,10 @@ function statsRange(){
 }
 function fetchStats(){
  var r=statsRange(),out={};
- var seq=[['total','total',{}],['hits','hits',{limit:15}],['refs','toprefs',{limit:8}],['sys','systems',{limit:6}]];
+ var seq=[['total','total',{}],['hits','hits',{limit:15}],['refs','toprefs',{limit:8}],['loc','locations',{limit:12}],['sys','systems',{limit:6}],['br','browsers',{limit:6}],['lang','languages',{limit:6}]];
  return seq.reduce(function(p,x){return p.then(function(){
   var prm={start:r.start,end:r.end};for(var k in x[2])prm[k]=x[2][k];
-  return gcGet(x[1],prm).then(function(j){out[x[0]]=j;return new Promise(function(res){setTimeout(res,280)})});
+  return gcGet(x[1],prm).then(function(j){out[x[0]]=j;return new Promise(function(res){setTimeout(res,300)})});
  })},Promise.resolve()).then(function(){return out});
 }
 function pageLabel(path,title){
@@ -430,6 +430,17 @@ function pageLabel(path,title){
  return title||path;
 }
 function num(n){return Number(n||0)}
+var regionFr=null;try{regionFr=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}
+var langFr=null;try{langFr=new Intl.DisplayNames(['fr'],{type:'language'})}catch(e){}
+function placeName(x){
+ if(x&&/^[A-Z]{2}$/.test(String(x.id||'')&&String(x.id))&&regionFr){try{var n=regionFr.of(x.id);if(n&&n!==x.id)return n}catch(e){}}
+ return (x&&x.name)||'Inconnu';
+}
+function langName(x){
+ var id=String((x&&x.id)||'');
+ if(langFr&&/^[a-z]{2,3}$/i.test(id)){try{var n=langFr.of(id.toLowerCase());if(n&&n!==id)return n.charAt(0).toUpperCase()+n.slice(1)}catch(e){}}
+ return (x&&x.name)||'Inconnue';
+}
 function barList(rows){
  if(!rows.length)return '<p class="hint">Pas encore de données sur cette période.</p>';
  var mx=Math.max.apply(null,rows.map(function(r){return r.count}).concat([1]));
@@ -454,13 +465,18 @@ function drawStats(o){
  var pages=((o.hits&&o.hits.hits)||[]).filter(function(h){return !h.event}).map(function(h){return {label:pageLabel(h.path,h.title),count:num(h.count)}});
  var refs=((o.refs&&o.refs.stats)||[]).map(function(x){return {label:x.name||'Accès direct',count:num(x.count)}});
  var sys=((o.sys&&o.sys.stats)||[]).map(function(x){return {label:x.name||'Inconnu',count:num(x.count)}});
+ var loc=((o.loc&&o.loc.stats)||[]).map(function(x){return {label:placeName(x),count:num(x.count)}});
+ var br=((o.br&&o.br.stats)||[]).map(function(x){return {label:x.name||'Inconnu',count:num(x.count)}});
+ var lang=((o.lang&&o.lang.stats)||[]).map(function(x){return {label:langName(x),count:num(x.count)}});
  $('#statsbody').innerHTML=
   '<div class="tiles"><div class="tile"><div class="k">Visites</div><div class="v">'+tot.toLocaleString('fr-FR')+'</div></div>'+
   '<div class="tile"><div class="k">Page la plus vue</div><div class="v sm">'+esc(pages[0]?pages[0].label:'—')+'</div></div>'+
   '<div class="tile"><div class="k">Source principale</div><div class="v sm">'+esc(refs[0]?refs[0].label:'—')+'</div></div></div>'+
   '<div class="box"><h2>Visites par '+(ST.period==='today'?'heure':'jour')+'</h2>'+chart(seriesOf(t.stats))+'</div>'+
   '<div class="box"><h2>Pages les plus vues</h2>'+barList(pages)+'</div>'+
-  '<div class="two"><div class="box"><h2>D’où viennent les visiteurs</h2>'+barList(refs)+'</div><div class="box"><h2>Appareils</h2>'+barList(sys)+'</div></div>';
+  '<div class="two"><div class="box"><h2>Pays des visiteurs</h2>'+barList(loc)+'</div><div class="box"><h2>D’où viennent les visiteurs</h2>'+barList(refs)+'</div></div>'+
+  '<div class="two" style="margin-top:18px"><div class="box"><h2>Appareils</h2>'+barList(sys)+'</div><div class="box"><h2>Navigateurs</h2>'+barList(br)+'</div></div>'+
+  '<div class="two" style="margin-top:18px"><div class="box"><h2>Langues</h2>'+barList(lang)+'</div></div>';
  var d=new Date();$('#statsmeta').textContent='Actualisé à '+d.toLocaleTimeString('fr-FR')+'. Mise à jour automatique toutes les 30 secondes.';
 }
 function drawStatsErr(e){
