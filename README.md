@@ -28,3 +28,5 @@ Le site n'affiche ni prix ni mention de vente : ces informations ne sont pas sto
 ## Statistiques (facultatif)
 
 Le site peut mesurer son audience avec [GoatCounter](https://www.goatcounter.com), sans cookie. Pour l'activer, saisir le code GoatCounter dans « Ma boutique » du panneau. Sans code, aucun suivi n'est chargé. Le nombre de visites peut aussi s'afficher en bas du site (case à cocher dans le même écran).
+
+L'écran « Statistiques » du panneau affiche les visites en direct (mise à jour toutes les 30 secondes) à partir de l'API de lecture de GoatCounter. La clé GoatCounter reste dans le navigateur, jamais dans le dépôt.

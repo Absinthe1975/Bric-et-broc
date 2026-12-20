@@ -71,7 +71,29 @@ ol{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
 #busy{position:fixed;inset:0;background:rgba(248,243,234,.82);display:none;place-items:center;z-index:30;font-weight:600}
 #busy.on{display:grid}
 .empty{border:1px dashed #cdbfa9;border-radius:8px;padding:34px;text-align:center;color:var(--muted)}
-@media (max-width:640px){.row{grid-template-columns:1fr}.panel{padding:16px}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tabs .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.tile .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font:500 1.9rem var(--serif);line-height:1.2;overflow-wrap:anywhere}
+.tile .v.sm{font-size:1.05rem;font-family:var(--sans);font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:18px;min-width:0}
+.box h2{font-size:1.05rem;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two .box{margin-bottom:0}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;overflow-x:auto;padding-bottom:20px}
+.chart .col{flex:1;min-width:14px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.chart .col i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;opacity:.85}
+.chart .col span{position:absolute;bottom:-20px;font-size:.68rem;color:var(--muted);white-space:nowrap}
+.bl{list-style:none;margin:0;padding:0}
+.bl li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3.4rem;gap:10px;align-items:center;padding:5px 0;font-size:.9rem}
+.bl b{text-align:right}
+.bl .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl .bar{background:#efe6d6;border-radius:4px;height:8px;overflow:hidden}
+.bl .bar i{display:block;height:100%;background:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
+@media (max-width:640px){.row,.two{grid-template-columns:1fr}.panel{padding:16px}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -197,16 +219,21 @@ var view='connect',E=null;
 function go(v){view=v;render();window.scrollTo(0,0)}
 function render(){
  var nav=$('#nav'),app=$('#app');
+ if(view!=='stats'&&ST.timer){clearInterval(ST.timer);ST.timer=null}
  nav.innerHTML=S?'<a class="btn sm" href="'+esc(siteUrl())+'" target="_blank" rel="noopener">Voir le site</a><button class="btn sm" type="button" data-act="logout">Se déconnecter</button>':'';
  if(!S||view==='connect')return vConnect(app);
  if(view==='edit')return vEdit(app);
  if(view==='shop')return vShop(app);
+ if(view==='stats')return vStats(app);
  vList(app);
 }
 document.addEventListener('click',function(ev){
  var b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
  var a=b.getAttribute('data-act'),i=b.getAttribute('data-i');
- if(a==='logout'){S=null;cfg.token='';saveCfg(false);go('connect')}
+ if(a==='logout'){S=null;cfg.token='';gcToken='';try{localStorage.removeItem(GCK)}catch(e){}saveCfg(false);go('connect')}
+ else if(a==='stats')go('stats');
+ else if(a==='period'){ST.period=b.getAttribute('data-p');document.querySelectorAll('[data-act=period]').forEach(function(x){x.classList.toggle('on',x===b)});refreshStats(true)}
+ else if(a==='gckey'){gcToken='';try{localStorage.removeItem(GCK)}catch(e){}go('stats')}
  else if(a==='new')newPiece();
  else if(a==='edit')editPiece(+i);
  else if(a==='del')delPiece(+i);
@@ -242,7 +269,7 @@ function vConnect(app){
 function vList(app){
  var n=S.pieces.length;
  var h='<div class="bar"><div><h1>Mes pièces</h1><p class="note">'+n+' pièce'+(n>1?'s':'')+'. Une modification apparaît sur le site 1 à 2 minutes après son enregistrement.</p></div>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-act="shop">Ma boutique</button><button class="btn pri" type="button" data-act="new">+ Ajouter une pièce</button></div></div>';
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-act="stats">Statistiques</button><button class="btn" type="button" data-act="shop">Ma boutique</button><button class="btn pri" type="button" data-act="new">+ Ajouter une pièce</button></div></div>';
  if(!n)h+='<div class="empty">Aucune pièce pour l’instant. Ajoute la première.</div>';
  else{
   h+='<div class="grid">'+S.pieces.map(function(p,i){
@@ -366,6 +393,105 @@ function vShop(app){
    S.boutique=nb;busy();go('list');toast('Enregistré. Le site se met à jour dans 1 à 2 minutes.');
   }).catch(fail);
  });
+}
+
+/* ---------- statistiques en direct (API GoatCounter, lecture seule) ---------- */
+var ST={period:'7',timer:null,seq:0};
+var GCK='bricAdmin.gc',gcToken='';
+try{gcToken=localStorage.getItem(GCK)||''}catch(e){}
+function gcBase(){return 'https://'+((S&&S.boutique&&S.boutique.goatcounter)||'')+'.goatcounter.com'}
+function gcGet(ep,params){
+ var q=Object.keys(params||{}).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
+ return fetch(gcBase()+'/api/v0/stats/'+ep+(q?'?'+q:''),{headers:{'Authorization':'Bearer '+gcToken}}).then(function(r){
+  if(r.ok)return r.json();
+  var e=new Error(r.status===401||r.status===403?'Clé refusée ou autorisations insuffisantes. Crée une clé qui permet de lire les statistiques.':r.status===429?'Trop de requêtes d’un coup. Nouvel essai dans 30 secondes.':'Erreur GoatCounter '+r.status+'.');e.status=r.status;throw e;
+ },function(){var e=new Error('NET');e.net=true;throw e});
+}
+function statsRange(){
+ var now=new Date(),s;
+ if(ST.period==='today')s=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ else s=new Date(now.getTime()-(ST.period==='30'?30:7)*864e5);
+ return {start:s.toISOString(),end:now.toISOString()};
+}
+function fetchStats(){
+ var r=statsRange(),out={};
+ var seq=[['total','total',{}],['hits','hits',{limit:15}],['refs','toprefs',{limit:8}],['sys','systems',{limit:6}]];
+ return seq.reduce(function(p,x){return p.then(function(){
+  var prm={start:r.start,end:r.end};for(var k in x[2])prm[k]=x[2][k];
+  return gcGet(x[1],prm).then(function(j){out[x[0]]=j;return new Promise(function(res){setTimeout(res,280)})});
+ })},Promise.resolve()).then(function(){return out});
+}
+function pageLabel(path,title){
+ if(path==='/accueil'||path==='/'||path==='')return 'Accueil';
+ if(path==='/collection')return 'La collection';
+ if(path==='/contact')return 'Contact';
+ var m=/^\/objet-(.+)$/.exec(path);
+ if(m){var p=S.pieces.filter(function(x){return x.data.id===m[1]})[0];return p?'Fiche : '+p.data.titre:'Fiche n° '+m[1]}
+ return title||path;
+}
+function num(n){return Number(n||0)}
+function barList(rows){
+ if(!rows.length)return '<p class="hint">Pas encore de données sur cette période.</p>';
+ var mx=Math.max.apply(null,rows.map(function(r){return r.count}).concat([1]));
+ return '<ul class="bl">'+rows.map(function(r){return '<li><span class="lb" title="'+esc(r.label)+'">'+esc(r.label)+'</span><span class="bar"><i style="width:'+Math.max(2,Math.round(r.count/mx*100))+'%"></i></span><b>'+r.count.toLocaleString('fr-FR')+'</b></li>'}).join('')+'</ul>';
+}
+function seriesOf(stats){
+ if(!stats||!stats.length)return [];
+ if(ST.period==='today'){var h=stats[stats.length-1].hourly||[];return h.map(function(v,i){return {t:pad(i,2)+' h',s:i%3===0?pad(i,2)+'h':'',v:num(v)}})}
+ return stats.map(function(s){
+  var v=typeof s.daily==='number'?s.daily:(s.hourly||[]).reduce(function(a,b){return a+num(b)},0),d=new Date(s.day);
+  var l=isNaN(d)?String(s.day):d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  return {t:l,s:l,v:num(v)};
+ });
+}
+function chart(rows){
+ if(!rows.length)return '<p class="hint">Pas encore de données sur cette période.</p>';
+ var mx=Math.max.apply(null,rows.map(function(r){return r.v}).concat([1]));
+ return '<div class="chart" role="img" aria-label="Visites par '+(ST.period==='today'?'heure':'jour')+'">'+rows.map(function(r){return '<div class="col" title="'+esc(r.t)+' : '+r.v+'"><i style="height:'+Math.max(2,Math.round(r.v/mx*100))+'%"></i><span>'+esc(r.s)+'</span></div>'}).join('')+'</div>';
+}
+function drawStats(o){
+ var t=o.total||{},tot=num(t.total);
+ var pages=((o.hits&&o.hits.hits)||[]).filter(function(h){return !h.event}).map(function(h){return {label:pageLabel(h.path,h.title),count:num(h.count)}});
+ var refs=((o.refs&&o.refs.stats)||[]).map(function(x){return {label:x.name||'Accès direct',count:num(x.count)}});
+ var sys=((o.sys&&o.sys.stats)||[]).map(function(x){return {label:x.name||'Inconnu',count:num(x.count)}});
+ $('#statsbody').innerHTML=
+  '<div class="tiles"><div class="tile"><div class="k">Visites</div><div class="v">'+tot.toLocaleString('fr-FR')+'</div></div>'+
+  '<div class="tile"><div class="k">Page la plus vue</div><div class="v sm">'+esc(pages[0]?pages[0].label:'—')+'</div></div>'+
+  '<div class="tile"><div class="k">Source principale</div><div class="v sm">'+esc(refs[0]?refs[0].label:'—')+'</div></div></div>'+
+  '<div class="box"><h2>Visites par '+(ST.period==='today'?'heure':'jour')+'</h2>'+chart(seriesOf(t.stats))+'</div>'+
+  '<div class="box"><h2>Pages les plus vues</h2>'+barList(pages)+'</div>'+
+  '<div class="two"><div class="box"><h2>D’où viennent les visiteurs</h2>'+barList(refs)+'</div><div class="box"><h2>Appareils</h2>'+barList(sys)+'</div></div>';
+ var d=new Date();$('#statsmeta').textContent='Actualisé à '+d.toLocaleTimeString('fr-FR')+'. Mise à jour automatique toutes les 30 secondes.';
+}
+function drawStatsErr(e){
+ var box=$('#statsbody');if(!box)return;
+ box.innerHTML='<div class="panel wide"><p style="margin-top:0"><b>'+(e.net?'Impossible de joindre GoatCounter depuis ce navigateur.':esc(e.message))+'</b></p>'+
+  (e.net?'<p class="hint">Cela peut venir d’un bloqueur de publicités, de la connexion, ou d’une restriction de GoatCounter pour les pages web. Tes statistiques restent disponibles sur ton tableau de bord GoatCounter.</p>':'')+
+  '<p><a class="btn" href="'+esc(gcBase())+'" target="_blank" rel="noopener">Ouvrir mon tableau de bord GoatCounter</a></p></div>';
+ $('#statsmeta').textContent='';
+}
+function refreshStats(force){
+ if(view!=='stats'||!gcToken)return;
+ if(ST.loading&&force!==true)return;
+ var my=++ST.seq;ST.loading=true;
+ fetchStats().then(function(o){if(my!==ST.seq)return;ST.loading=false;if(view==='stats')drawStats(o)}).catch(function(e){if(my!==ST.seq)return;ST.loading=false;if(view==='stats')drawStatsErr(e)});
+}
+function vStats(app){
+ var code=(S.boutique&&S.boutique.goatcounter)||'';
+ var head='<div class="bar"><div><h1>Statistiques</h1><p class="note">Visites du site, en direct.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(code?'<a class="btn" href="'+esc(gcBase())+'" target="_blank" rel="noopener">Ouvrir GoatCounter</a>':'')+'<button class="btn" type="button" data-act="back">← Retour à la liste</button></div></div>';
+ if(!code){app.innerHTML=head+'<div class="panel"><p style="margin-top:0">Les statistiques ne sont pas encore activées. Crée ton site sur GoatCounter, puis saisis son code dans « Ma boutique ».</p><button class="btn pri" type="button" data-act="shop">Ouvrir « Ma boutique »</button></div>';return}
+ if(!gcToken){
+  app.innerHTML=head+'<div class="panel"><p style="margin-top:0">Pour afficher les statistiques ici, le panneau a besoin d’une <b>clé de lecture</b> GoatCounter. Elle ne sert qu’à lire les chiffres.</p>'+
+   '<ol><li>Connecte-toi à GoatCounter, ouvre ton site <b>'+esc(code)+'</b>.</li><li>Dans le menu en haut (ton nom d’utilisateur), clique sur <b>API</b>.</li><li>Crée une clé, en n’autorisant que la <b>lecture des statistiques</b>, et copie-la.</li></ol>'+
+   '<form id="gf" autocomplete="off"><label for="gk">Clé GoatCounter</label><input type="password" id="gk" required autocomplete="off">'+
+   '<label class="check"><input type="checkbox" id="grem" checked><span>Mémoriser la clé sur cet appareil<br><span class="hint">Le bouton « Se déconnecter » l’efface.</span></span></label>'+
+   '<div class="foot"><button class="btn pri" type="submit">Afficher les statistiques</button></div></form></div>';
+  $('#gf').addEventListener('submit',function(e){e.preventDefault();gcToken=$('#gk').value.trim();if($('#grem').checked){try{localStorage.setItem(GCK,gcToken)}catch(x){}}go('stats')});
+  return;
+ }
+ app.innerHTML=head+'<div class="tabs"><button class="btn sm'+(ST.period==='today'?' on':'')+'" type="button" data-act="period" data-p="today">Aujourd’hui</button><button class="btn sm'+(ST.period==='7'?' on':'')+'" type="button" data-act="period" data-p="7">7 jours</button><button class="btn sm'+(ST.period==='30'?' on':'')+'" type="button" data-act="period" data-p="30">30 jours</button></div>'+
+  '<div id="statsbody"><p class="hint">Chargement…</p></div><p class="hint" id="statsmeta"></p><p class="hint"><button class="linkbtn" type="button" data-act="gckey">Changer ou retirer la clé GoatCounter</button></p>';
+ refreshStats(true);ST.timer=setInterval(function(){refreshStats(false)},30000);
 }
 
 /* ---------- démarrage : si un jeton est mémorisé, on se connecte seul ---------- */
