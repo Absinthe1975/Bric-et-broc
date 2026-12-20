@@ -11,6 +11,19 @@
  },
  "pieces": [
   {
+   "id": "008",
+   "titre": "Miroir mural rocaille en bois sculpté, style Louis XV",
+   "categorie": "Décoration murale",
+   "epoque": "Années 1950-1980",
+   "dimensions": "",
+   "etat": "Bon état d'ensemble : aucun défaut visible sur la photo, ni sur la glace ni sur le cadre.",
+   "description": "Miroir mural de forme violonée, en bois sculpté teinté foncé, dans le style Louis XV et rocaille. Le cadre ajouré est coiffé d'un fronton à coquille et feuillages, avec une coquille répétée en partie basse. Sa découpe mouvementée donne du relief au-dessus d'une console, d'une cheminée ou dans une entrée.",
+   "coeur": false,
+   "photos": [
+    "photos/008-ensemble.jpg"
+   ]
+  },
+  {
    "id": "007",
    "titre": "Lustre rustique à 3 feux, coupole en opaline festonnée",
    "categorie": "Luminaires",
