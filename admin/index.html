@@ -473,9 +473,19 @@ function fbAutoHtml(p){
 function fbAutoBind(p){
  var sv=$('#fbsave'),pb=$('#fbpost');
  if(sv)sv.addEventListener('click',function(){
-  var tok=$('#fbtok').value.trim(),pid=$('#fbpid').value.trim();if(!tok||!/^\d+$/.test(pid)){toast('Renseigne la clé et l’identifiant (chiffres) de la page.',true);return}
+  var tok=$('#fbtok').value.trim(),pid=$('#fbpid').value.trim();if(!tok||(pid&&!/^\d+$/.test(pid))){toast('Renseigne la clé (et, si tu le connais, l’identifiant en chiffres).',true);return}
   busy('Test de la connexion à Facebook…');
-  gcall(pid,'GET',{fields:'name'},tok).then(function(j){busy();try{localStorage.setItem(FBK,JSON.stringify({token:tok,pageId:pid,name:j.name||''}))}catch(e){}toast('Connecté à la page « '+(j.name||pid)+' ».');render()},function(e){busy();toast(fbErr(e),true)});
+  var ok=function(token,id,name){busy();try{localStorage.setItem(FBK,JSON.stringify({token:token,pageId:id,name:name||''}))}catch(e){}toast('Connecté à la page « '+(name||id)+' ».');render()};
+  /* Clé de page : /me est la page elle-même. Clé de compte : on cherche la page dans /me/accounts et on prend sa propre clé. */
+  gcall('me','GET',{fields:'id,name'},tok).then(function(me){
+   return gcall('me/accounts','GET',{fields:'id,name,access_token'},tok).then(function(r){
+    var l=(r.data||[]),pg=l.filter(function(x){return x.id===pid})[0]||(l.length===1?l[0]:null);
+    if(pg&&pg.access_token)return ok(pg.access_token,pg.id,pg.name);
+    if(l.length){busy();toast('Plusieurs pages trouvées : '+l.map(function(x){return x.name+' ('+x.id+')'}).join(', ')+'. Recopie l’identifiant voulu.',true);return}
+    if(me.id===pid||/^\d+$/.test(me.id)&&!pid)return ok(tok,me.id,me.name);
+    busy();toast('Cette clé ne donne accès à aucune page. Vérifie que tu as bien choisi la page Bric à Broc à la génération de la clé.',true);
+   },function(){if(!pid||me.id===pid)ok(tok,me.id,me.name);else{busy();toast('Cette clé ne correspond pas à la page '+pid+'.',true)}});
+  }).catch(function(e){busy();toast(fbErr(e),true)});
  });
  if(pb)pb.addEventListener('click',function(){
   var c=fbCfg(),d=p.data,msg=$('#fbt').value.trim(),out=$('#fbmsg'),base=baseUrl(),photos=(d.photos||[]).slice(0,30);
