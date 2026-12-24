@@ -36,3 +36,7 @@ L'écran « Statistiques » du panneau affiche les visites en direct (mise à jo
 Chaque pièce a, dans son dossier, une petite page `index.html` (balises Open Graph : titre, début de description, première photo) qui renvoie vers la fiche du site. Elle est créée et mise à jour automatiquement par le panneau à chaque enregistrement, et retirée quand une pièce est masquée.
 
 Dans le panneau, le bouton **Facebook** d'une pièce prépare le texte de la publication (modifiable), avec le lien vers cette page. On le copie puis on le colle sur la page Facebook, avec les photos ajoutées depuis l'appareil.
+
+### Publication automatique (facultatif)
+
+Dans la vue « Facebook » d'une pièce, on peut enregistrer la clé d'accès de la page (application Meta en mode développement). La clé et l'identifiant de la page restent dans le navigateur (localStorage), jamais dans le dépôt. Le bouton « Publier sur Facebook » envoie chaque photo par son adresse (non publiée), puis crée une seule publication avec toutes les photos et le texte.

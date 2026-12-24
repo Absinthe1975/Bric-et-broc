@@ -237,6 +237,7 @@ document.addEventListener('click',function(ev){
  else if(a==='stats')go('stats');
  else if(a==='fb'){FB={i:+i};go('fb')}
  else if(a==='period'){ST.period=b.getAttribute('data-p');document.querySelectorAll('[data-act=period]').forEach(function(x){x.classList.toggle('on',x===b)});refreshStats(true)}
+ else if(a==='fbkey'){fbForget();render()}
  else if(a==='gckey'){gcToken='';try{localStorage.removeItem(GCK)}catch(e){}go('stats')}
  else if(a==='new')newPiece();
  else if(a==='edit')editPiece(+i);
@@ -435,12 +436,62 @@ function vFb(app){
   '<div class="panel wide fbbox"><label for="fbt" style="margin-top:0">Texte de la publication <span class="opt">(tu peux le modifier avant de le copier)</span></label>'+
   '<textarea id="fbt">'+esc(fbText(d,p.folder))+'</textarea>'+
   '<div class="foot"><button class="btn pri" type="button" id="fbcopy">Copier le texte</button><a class="btn" href="'+esc(fbp)+'" target="_blank" rel="noopener">Ouvrir ma page Facebook</a><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">Voir la fiche</a></div>'+
-  '<details open><summary>Comment publier</summary><ol><li>Clique sur « Copier le texte ».</li><li>Sur ta page Facebook, crée une publication, ajoute les photos de la pièce depuis ton appareil, puis colle le texte.</li><li>Le lien en bas du texte renvoie vers la fiche sur le site.</li></ol>'+
+  '<div id="fbauto">'+fbAutoHtml(p)+'</div>'+
+  '<details><summary>Publier à la main</summary><ol><li>Clique sur « Copier le texte ».</li><li>Sur ta page Facebook, crée une publication, ajoute les photos de la pièce depuis ton appareil, puis colle le texte.</li><li>Le lien en bas du texte renvoie vers la fiche sur le site.</li></ol>'+
   '<p class="hint">Avec des photos, Facebook affiche les photos et laisse le lien en simple texte. Pour obtenir une carte avec l’aperçu du lien (première photo, titre, début de description), publie le texte et le lien sans photo.</p>'+
   '<p class="hint">La fiche peut mettre 1 à 2 minutes à apparaître après un enregistrement. Si l’aperçu d’un lien est ancien ou vide, ouvre <a href="https://developers.facebook.com/tools/debug/?q='+encodeURIComponent(url)+'" target="_blank" rel="noopener">l’outil de débogage de Facebook</a> (connexion requise) et clique sur « Scrape Again ».</p></details></div>';
  $('#fbcopy').addEventListener('click',function(){
   var ta=$('#fbt'),done=function(){toast('Texte copié. Colle-le dans ta publication Facebook.')},old=function(){ta.focus();ta.select();try{if(document.execCommand('copy'))return done()}catch(e){}toast('Copie impossible ici : sélectionne le texte et copie-le à la main.',true)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,old);else old();
+ });
+ fbAutoBind(p);
+}
+
+/* ---------- publication automatique sur la page Facebook (API Graph de Meta) ---------- */
+var FBK='bricAdmin.fb',FBP='bricAdmin.fbposts',GRAPH='https://graph.facebook.com/v21.0/';
+function fbCfg(){try{var c=JSON.parse(localStorage.getItem(FBK)||'null');return c&&c.token&&c.pageId?c:null}catch(e){return null}}
+function fbForget(){try{localStorage.removeItem(FBK)}catch(e){}}
+function fbPosts(){try{return JSON.parse(localStorage.getItem(FBP)||'{}')||{}}catch(e){return {}}}
+function fbPageIdGuess(){var f=(S.boutique&&S.boutique.facebook)||'',m=/[?&]id=(\d+)/.exec(f);return m?m[1]:''}
+function gcall(path,method,params,token){
+ var body=new URLSearchParams();Object.keys(params||{}).forEach(function(k){body.append(k,params[k])});body.append('access_token',token);
+ var o={method:method};if(method==='GET')path+=(path.indexOf('?')<0?'?':'&')+body.toString();else o.body=body;
+ return fetch(GRAPH+path,o).then(function(r){return r.json().then(function(j){if(!r.ok||j.error){var e=j.error||{};var er=new Error(e.message||('Erreur '+r.status));er.code=e.code;throw er}return j})},function(){throw new Error('Impossible de joindre Facebook depuis le navigateur.')});
+}
+function fbErr(e){return e.code===190?'La clé Facebook a expiré ou été refusée. Génère-en une nouvelle (bouton « Changer la clé »).':(e.message||'Erreur Facebook')}
+function fbAutoHtml(p){
+ var c=fbCfg(),done=fbPosts()[p.data.id];
+ if(!c)return '<details open><summary>Publier automatiquement avec les photos</summary><p class="hint">Colle ici la clé d’accès de ta page Facebook (elle reste dans ce navigateur, jamais sur le site).</p>'+
+  '<label for="fbtok">Clé d’accès de la page</label><input type="password" id="fbtok" autocomplete="off" placeholder="EAA…">'+
+  '<label for="fbpid">Identifiant de la page</label><input type="text" id="fbpid" value="'+esc(fbPageIdGuess())+'" inputmode="numeric">'+
+  '<div class="foot"><button class="btn pri" type="button" id="fbsave">Enregistrer et tester</button></div></details>';
+ return '<div class="foot"><button class="btn pri" type="button" id="fbpost">Publier sur Facebook avec les '+(p.data.photos||[]).length+' photo(s)</button>'+
+  '<span class="hint" id="fbpage">Page : '+esc(c.name||c.pageId)+'</span></div>'+
+  (done?'<p class="hint" id="fbdone">Déjà publiée le '+esc(new Date(done.t).toLocaleString('fr-FR'))+(done.url?' · <a href="'+esc(done.url)+'" target="_blank" rel="noopener">voir la publication</a>':'')+'.</p>':'')+
+  '<p class="hint" id="fbmsg"></p><p class="hint">Facebook récupère les photos sur le site : la pièce doit déjà être en ligne (1 à 2 minutes après l’enregistrement). <button class="linkbtn" type="button" data-act="fbkey">Changer ou retirer la clé</button></p>';
+}
+function fbAutoBind(p){
+ var sv=$('#fbsave'),pb=$('#fbpost');
+ if(sv)sv.addEventListener('click',function(){
+  var tok=$('#fbtok').value.trim(),pid=$('#fbpid').value.trim();if(!tok||!/^\d+$/.test(pid)){toast('Renseigne la clé et l’identifiant (chiffres) de la page.',true);return}
+  busy('Test de la connexion à Facebook…');
+  gcall(pid,'GET',{fields:'name'},tok).then(function(j){busy();try{localStorage.setItem(FBK,JSON.stringify({token:tok,pageId:pid,name:j.name||''}))}catch(e){}toast('Connecté à la page « '+(j.name||pid)+' ».');render()},function(e){busy();toast(fbErr(e),true)});
+ });
+ if(pb)pb.addEventListener('click',function(){
+  var c=fbCfg(),d=p.data,msg=$('#fbt').value.trim(),out=$('#fbmsg'),base=baseUrl(),photos=(d.photos||[]).slice(0,30);
+  if(!c||!msg)return;
+  if(fbPosts()[d.id]&&!confirm('Cette pièce a déjà été publiée. La publier une deuxième fois ?'))return;
+  if(!confirm('Publier maintenant sur la page « '+(c.name||c.pageId)+' » ('+photos.length+' photo(s)) ?'))return;
+  pb.disabled=true;var ids=[],n=0;
+  var step=function(){
+   if(n<photos.length){n++;busy('Envoi de la photo '+n+' / '+photos.length+'…');
+    return gcall(c.pageId+'/photos','POST',{url:base+photos[n-1],published:'false'},c.token).then(function(j){ids.push(j.id);return step()})}
+   busy('Publication…');var par={message:msg};ids.forEach(function(id,i){par['attached_media['+i+']']=JSON.stringify({media_fbid:id})});
+   return gcall(c.pageId+'/feed','POST',par,c.token);
+  };
+  step().then(function(j){busy();var all=fbPosts(),url='https://www.facebook.com/'+j.id;all[d.id]={t:Date.now(),url:url};try{localStorage.setItem(FBP,JSON.stringify(all))}catch(e){}
+   toast('Publié sur Facebook.');out.innerHTML='Publié : <a href="'+esc(url)+'" target="_blank" rel="noopener">voir la publication</a>.';pb.disabled=false},
+   function(e){busy();pb.disabled=false;out.textContent='Échec'+(n&&n<=photos.length&&ids.length<photos.length?' à la photo '+n:'')+' : '+fbErr(e)+' Rien n’a été publié.';toast('Publication impossible.',true)});
  });
 }
 
