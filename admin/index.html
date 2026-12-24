@@ -92,6 +92,8 @@ ol{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
 .bl .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl .bar{background:#efe6d6;border-radius:4px;height:8px;overflow:hidden}
 .bl .bar i{display:block;height:100%;background:var(--accent)}
+.card .act{flex-wrap:wrap}
+.fbbox textarea{min-height:320px;line-height:1.5}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
 @media (max-width:640px){.row,.two{grid-template-columns:1fr}.panel{padding:16px}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -225,6 +227,7 @@ function render(){
  if(view==='edit')return vEdit(app);
  if(view==='shop')return vShop(app);
  if(view==='stats')return vStats(app);
+ if(view==='fb')return vFb(app);
  vList(app);
 }
 document.addEventListener('click',function(ev){
@@ -232,6 +235,7 @@ document.addEventListener('click',function(ev){
  var a=b.getAttribute('data-act'),i=b.getAttribute('data-i');
  if(a==='logout'){S=null;cfg.token='';gcToken='';try{localStorage.removeItem(GCK)}catch(e){}saveCfg(false);go('connect')}
  else if(a==='stats')go('stats');
+ else if(a==='fb'){FB={i:+i};go('fb')}
  else if(a==='period'){ST.period=b.getAttribute('data-p');document.querySelectorAll('[data-act=period]').forEach(function(x){x.classList.toggle('on',x===b)});refreshStats(true)}
  else if(a==='gckey'){gcToken='';try{localStorage.removeItem(GCK)}catch(e){}go('stats')}
  else if(a==='new')newPiece();
@@ -277,7 +281,7 @@ function vList(app){
    return '<article class="card"><div class="ph">'+(ph?'<img src="'+esc(rawUrl(ph))+'" alt="" loading="lazy">':'Pas de photo')+'</div><div class="bd">'+
     '<div>'+(d.coeur?'<span class="tag c">Coup de cœur</span>':'')+(d.visible===false?'<span class="tag m">Masquée</span>':'')+'</div>'+
     '<h3>'+esc(d.titre)+'</h3><div class="meta">N° '+esc(d.id)+(d.categorie?' · '+esc(d.categorie):'')+' · '+(d.photos?d.photos.length:0)+' photo'+((d.photos&&d.photos.length>1)?'s':'')+'</div>'+
-    '<div class="act"><button class="btn sm" type="button" data-act="edit" data-i="'+i+'">Modifier</button><button class="btn sm dng" type="button" data-act="del" data-i="'+i+'">Supprimer</button></div></div></article>';
+    '<div class="act"><button class="btn sm" type="button" data-act="edit" data-i="'+i+'">Modifier</button><button class="btn sm" type="button" data-act="fb" data-i="'+i+'"'+(d.visible===false?' disabled title="Pièce masquée : elle n’est pas sur le site"':'')+'>Facebook</button><button class="btn sm dng" type="button" data-act="del" data-i="'+i+'">Supprimer</button></div></div></article>';
   }).join('')+'</div>';
  }
  app.innerHTML=h;
@@ -350,12 +354,15 @@ function savePiece(){
  });
  var data={id:E.id,titre:E.d.titre,categorie:E.d.categorie,epoque:E.d.epoque,dimensions:E.d.dimensions,etat:E.d.etat,description:E.d.description,coeur:E.d.coeur,visible:E.d.visible,photos:order};
  files.push({path:'pieces/'+folder+'/piece.json',text:json(data)});
+ var shareP='pieces/'+folder+'/index.html',dels=E.removed.slice();
+ if(data.visible!==false)files.push({path:shareP,text:shareHtml(folder,data)});
+ else if(S.paths.indexOf(shareP)>=0)dels.push(shareP);
  var next=S.pieces.filter(function(p){return p.folder!==folder});next.push({folder:folder,data:data});
  next.sort(function(a,b){return b.data.id<a.data.id?-1:b.data.id>a.data.id?1:0});
  files.push({path:'pieces.json',text:json(aggregate(next,S.boutique))});
  busy('Publication en cours…');
- commit((E.isNew?'Ajout : ':'Modification : ')+data.titre,files,E.removed.slice()).then(function(){
-  S.pieces=next;busy();E=null;go('list');toast('Enregistré. Le site se met à jour dans 1 à 2 minutes.');
+ commit((E.isNew?'Ajout : ':'Modification : ')+data.titre,files,dels).then(function(){
+  S.pieces=next;busy();E=null;go('list');toast('Enregistré. Le site se met à jour dans 1 à 2 minutes. Le bouton « Facebook » prépare la publication.');
  }).catch(fail);
 }
 function delPiece(i){
@@ -392,6 +399,48 @@ function vShop(app){
   commit('Modification de la boutique',[{path:'boutique.json',text:json(nb)},{path:'pieces.json',text:json(aggregate(S.pieces,nb))}],[]).then(function(){
    S.boutique=nb;busy();go('list');toast('Enregistré. Le site se met à jour dans 1 à 2 minutes.');
   }).catch(fail);
+ });
+}
+
+/* ---------- partage Facebook : page de partage par pièce + texte de publication ---------- */
+var FB=null;
+function baseUrl(){var u=(S&&S.boutique&&S.boutique.siteUrl)||siteUrl();return u.replace(/\/*$/,'/')}
+function plain(t){return String(t==null?'':t).replace(/\s+/g,' ').trim()}
+function clip(t,n){t=plain(t);if(t.length<=n)return t;var c=t.slice(0,n-1),k=c.lastIndexOf(' ');return (k>n*0.6?c.slice(0,k):c).replace(/[ ,;:.\-–]+$/,'')+'…'}
+/* Petite page, lue par Facebook (balises Open Graph), qui renvoie ensuite vers la fiche du site. */
+function shareHtml(folder,d){
+ var base=baseUrl(),url=base+'pieces/'+folder+'/',img=d.photos&&d.photos[0]?base+d.photos[0]:'';
+ var name=(S.boutique&&S.boutique.nom)||'Bric à Broc',desc=clip(d.description,200)||name,back='../../#objet-'+d.id;
+ return '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'+
+  '<title>'+esc(d.titre)+' · '+esc(name)+'</title>\n<meta name="description" content="'+esc(desc)+'">\n'+
+  '<meta property="og:type" content="website">\n<meta property="og:site_name" content="'+esc(name)+'">\n<meta property="og:locale" content="fr_FR">\n'+
+  '<meta property="og:title" content="'+esc(d.titre)+'">\n<meta property="og:description" content="'+esc(desc)+'">\n<meta property="og:url" content="'+esc(url)+'">\n'+
+  (img?'<meta property="og:image" content="'+esc(img)+'">\n<meta name="twitter:card" content="summary_large_image">\n':'')+
+  '<link rel="canonical" href="'+esc(url)+'">\n<meta http-equiv="refresh" content="0;url='+esc(back)+'">\n</head>\n<body>\n<p><a href="'+esc(back)+'">'+esc(d.titre)+'</a></p>\n<script>location.replace('+JSON.stringify(back)+');<\/script>\n</body>\n</html>\n';
+}
+function fbText(d,folder){
+ var b=S.boutique||{},url=baseUrl()+'pieces/'+folder+'/',L=['✨ '+d.titre,''];
+ var meta=[d.categorie,d.epoque].filter(Boolean).join(' · ');if(meta)L.push(meta);
+ if(d.description)L.push('',String(d.description).trim());
+ var det=[];if(d.dimensions)det.push('Dimensions : '+d.dimensions);if(d.etat)det.push('État : '+d.etat);
+ if(det.length)L.push('',det.join('\n'));
+ L.push('');if(b.ville)L.push('📍 À voir sur place à '+b.ville);
+ L.push('💬 Une question ? Écrivez-moi en message privé.','🔎 Réf. '+d.id+' · Fiche complète : '+url);
+ return L.join('\n');
+}
+function vFb(app){
+ var p=FB&&S.pieces[FB.i];if(!p){go('list');return}
+ var d=p.data,url=baseUrl()+'pieces/'+p.folder+'/',fbp=(S.boutique&&S.boutique.facebook)||'https://www.facebook.com/';
+ app.innerHTML='<div class="bar"><div><h1>Publier sur Facebook</h1><p class="note">'+esc(d.titre)+' · N° '+esc(d.id)+'</p></div><button class="btn" type="button" data-act="back">← Retour à la liste</button></div>'+
+  '<div class="panel wide fbbox"><label for="fbt" style="margin-top:0">Texte de la publication <span class="opt">(tu peux le modifier avant de le copier)</span></label>'+
+  '<textarea id="fbt">'+esc(fbText(d,p.folder))+'</textarea>'+
+  '<div class="foot"><button class="btn pri" type="button" id="fbcopy">Copier le texte</button><a class="btn" href="'+esc(fbp)+'" target="_blank" rel="noopener">Ouvrir ma page Facebook</a><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">Voir la fiche</a></div>'+
+  '<details open><summary>Comment publier</summary><ol><li>Clique sur « Copier le texte ».</li><li>Sur ta page Facebook, crée une publication, ajoute les photos de la pièce depuis ton appareil, puis colle le texte.</li><li>Le lien en bas du texte renvoie vers la fiche sur le site.</li></ol>'+
+  '<p class="hint">Avec des photos, Facebook affiche les photos et laisse le lien en simple texte. Pour obtenir une carte avec l’aperçu du lien (première photo, titre, début de description), publie le texte et le lien sans photo.</p>'+
+  '<p class="hint">La fiche peut mettre 1 à 2 minutes à apparaître après un enregistrement. Si l’aperçu d’un lien est ancien ou vide, ouvre <a href="https://developers.facebook.com/tools/debug/?q='+encodeURIComponent(url)+'" target="_blank" rel="noopener">l’outil de débogage de Facebook</a> (connexion requise) et clique sur « Scrape Again ».</p></details></div>';
+ $('#fbcopy').addEventListener('click',function(){
+  var ta=$('#fbt'),done=function(){toast('Texte copié. Colle-le dans ta publication Facebook.')},old=function(){ta.focus();ta.select();try{if(document.execCommand('copy'))return done()}catch(e){}toast('Copie impossible ici : sélectionne le texte et copie-le à la main.',true)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,old);else old();
  });
 }
 
