@@ -13,6 +13,22 @@
  },
  "pieces": [
   {
+   "id": "019",
+   "titre": "Vase vintage en verre taillé à facettes, transparent et rouge rubis, France",
+   "categorie": "Décoration",
+   "epoque": "",
+   "dimensions": "H 24 cm · largeur 12 cm",
+   "etat": "Bon état général ; légères traces d'usage possibles sous le fond et à l'intérieur (voir photos).",
+   "description": "Vase vintage en verre épais, taillé à facettes géométriques, avec un jeu de reflets entre transparence et rouge rubis / bordeaux.\n\nMarquage « FRANCE » gravé sous la base, sans signature d'une maison identifiée.",
+   "coeur": false,
+   "photos": [
+    "pieces/019-vase-vintage-en-verre-taille-a-facettes/photos/01.jpg",
+    "pieces/019-vase-vintage-en-verre-taille-a-facettes/photos/02.jpg",
+    "pieces/019-vase-vintage-en-verre-taille-a-facettes/photos/03.jpg",
+    "pieces/019-vase-vintage-en-verre-taille-a-facettes/photos/04.jpg"
+   ]
+  },
+  {
    "id": "018",
    "titre": "Vase vintage en porcelaine blanche à petites fleurs et liserés verts, Handmade Romantica",
    "categorie": "Décoration",
